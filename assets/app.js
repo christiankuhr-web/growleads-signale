@@ -120,7 +120,7 @@
     const ideas = data.ideas || [];
     $("ideas").innerHTML = ideas.length
       ? ideas.map((i) => `<div class="card"><div class="t">${esc(i.ticker)} Put ${n(i.strike)} · ${date(i.expiration)} (${i.dte} ${lang === "de" ? "Tage" : "days"})</div><p>${esc(t.idea_line(i))}</p></div>`).join("")
-      : `<p class="muted">${esc(t.no_ideas)}</p>`;
+      : `<p class="muted" style="grid-column:1/-1">${esc(t.no_ideas)}</p>`;
 
     renderTable();
     $("table-note").textContent = t.table_note(up.setup, up.excluded);
