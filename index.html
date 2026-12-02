@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GROWleads Signale</title>
+<meta name="description" content="GROWleads: Monatliche UpVolume-Signale, Strikepreise und Put-Ideen für Aktien und ETFs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="https://www.growleads.biz" rel="noopener"><span class="brand-grow">GROW</span><span class="brand-leads">leads</span></a>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-view="today" class="tab is-active" data-i18n="tab_today">Heute</button>
+      <button role="tab" data-view="scan" class="tab" data-i18n="tab_scan">Monats-Scan</button>
+      <button role="tab" data-view="rules" class="tab" data-i18n="tab_rules">Regeln</button>
+    </nav>
+    <div class="lang" role="group" aria-label="Sprache / Language">
+      <button data-lang="de" class="lang-btn">DE</button><button data-lang="en" class="lang-btn">EN</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="eyebrow">Monthly Freedom Income · Signale</p>
+    <h1 data-i18n="title">Strikepreise &amp; Put-Ideen</h1>
+    <p class="lead" id="stamp"></p>
+  </div>
+</section>
+
+<main class="wrap">
+  <div id="view-today" class="view">
+    <div class="kpis" id="kpis"></div>
+
+    <section class="block">
+      <h2 data-i18n="near_title">Am nächsten an der Unterstützung</h2>
+      <p class="muted" data-i18n="near_note">Hier passt ein Put am ehesten – je näher der Kurs an der Unterstützung, desto besser das Chance-Risiko.</p>
+      <div class="cards" id="near"></div>
+    </section>
+
+    <section class="block" id="ideas-block">
+      <h2 data-i18n="ideas_title">Put-Ideen aus der Optionskette</h2>
+      <div class="cards" id="ideas"></div>
+    </section>
+
+    <section class="block">
+      <h2 data-i18n="table_title">Strikepreise für Aktien und ETFs</h2>
+      <div class="filters">
+        <input type="search" id="f-search" data-i18n-ph="search" placeholder="Ticker suchen">
+        <select id="f-asset">
+          <option value="all" data-i18n="all_assets">Aktien &amp; ETFs</option>
+          <option value="stock" data-i18n="stocks">Aktien</option>
+          <option value="etf" data-i18n="etfs">ETFs</option>
+        </select>
+        <select id="f-status"></select>
+        <label class="range"><span data-i18n="max_dist">Abstand bis</span> <b id="f-dist-val"></b>
+          <input type="range" id="f-dist" min="1" max="100" step="1" value="100"></label>
+        <label class="check"><input type="checkbox" id="f-gl"> <span data-i18n="only_gl">nur GROWleads-Signal</span></label>
+      </div>
+      <div class="table-wrap">
+        <table class="grid">
+          <thead><tr>
+            <th data-sort="ticker" data-i18n="col_value">Wert</th>
+            <th data-sort="close" class="num" data-i18n="col_close">Kurs</th>
+            <th data-sort="strike_max" class="num" data-i18n="col_strike">Strike höchstens</th>
+            <th class="hide-s" data-i18n="col_support">Unterstützung</th>
+            <th data-sort="distance_pct" class="num" data-i18n="col_dist">Abstand</th>
+            <th data-i18n="col_status">Status</th>
+          </tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="muted small" id="table-note"></p>
+    </section>
+  </div>
+
+  <div id="view-scan" class="view" hidden>
+    <section class="block">
+      <h2 id="scan-title"></h2>
+      <p class="muted" data-i18n="scan_note">Institutionelles Volumen auf Monatsbasis: Grün = UpVolume, Rot = DownVolume. Puts nur auf grüne Werte, Strike unter der Unterstützung.</p>
+      <h3 class="green-h" data-i18n="scan_up">Grüne Monatskerze (UpVolume)</h3>
+      <div class="chips" id="scan-up"></div>
+      <h3 class="red-h" data-i18n="scan_down">Rote Monatskerze (DownVolume) – keine neuen Puts</h3>
+      <div class="chips" id="scan-down"></div>
+      <div id="levels-block"><h3 data-i18n="levels">Unterstützungen laut GROWleads</h3><div class="cards" id="levels"></div></div>
+    </section>
+  </div>
+
+  <div id="view-rules" class="view" hidden>
+    <section class="block"><h2 data-i18n="rules_title">Die Regeln dahinter</h2><ol class="rules" id="rules"></ol></section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="brand small-brand"><span class="brand-grow">GROW</span><span class="brand-leads">leads</span></p>
+      <p data-i18n="aim">Ziel: regelmäßiges monatliches Einkommen mit cash-gesicherten Puts.</p>
+    </div>
+    <div>
+      <h4 data-i18n="disclaimer_h">Haftungshinweis</h4>
+      <p class="small" data-i18n="disclaimer">Nur Bildungsinhalte, keine Anlageberatung oder Empfehlung. Die Watchlist ist reine Recherche, keine Prognose. Aktien können an Wert verlieren; Optionshandel birgt erhebliche Verlustrisiken. Kurse verzögert aus kostenlosen Quellen, Delta geschätzt – vor jeder Order im Broker prüfen. Eigene Recherche betreiben, ggf. zugelassene Finanzberatung hinzuziehen.</p>
+    </div>
+    <div>
+      <h4 data-i18n="imprint_h">Impressum</h4>
+      <p class="small">GROWleads Sp. z o.o.<br>Wincentego Pola 18<br>35-021 Rzeszów, Polska<br><a href="https://www.growleads.biz" rel="noopener">www.growleads.biz</a></p>
+    </div>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
