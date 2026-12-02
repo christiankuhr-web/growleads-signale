@@ -10,6 +10,8 @@
       k_green: (m) => `grüne Monatskerzen ${m}`, k_stocks: "Aktien regelkonform", k_etfs: "ETFs regelkonform", k_ideas: "Put-Ideen heute",
       near_title: "Am nächsten an der Unterstützung",
       near_note: "Hier passt ein Put am ehesten – je näher der Kurs an der Unterstützung, desto besser das Chance-Risiko.",
+      strong_title: "Stärkste grüne Monatskerzen", col_month_change: "Kurs im Monat", col_volume: "Volumen", col_score: "Stärke",
+      strong_note: "Rangliste nach Stärke: Volumen über dem 6-Monats-Schnitt (in %) plus Kursplus des Monats. ★ = auch im GROWleads-Scan.",
       ideas_title: "Put-Ideen aus der Optionskette", no_ideas: "Heute keine Put-Idee, die alle Regeln erfüllt.",
       idea_line: (i) => `Geld ${n(i.bid)} / Brief ${n(i.ask)} · Delta ≈ ${n(Math.abs(i.delta_est))} · ${n(i.distance_pct, 1)} % unter Kurs · ≈ ${n(i.annual_pct, 1)} % p. a.`,
       table_title: "Strikepreise für Aktien und ETFs", search: "Ticker suchen", all_assets: "Aktien & ETFs", stocks: "Aktien", etfs: "ETFs",
@@ -43,6 +45,8 @@
       k_green: (m) => `green monthly candles ${m}`, k_stocks: "stocks within the rules", k_etfs: "ETFs within the rules", k_ideas: "put ideas today",
       near_title: "Closest to support",
       near_note: "This is where a put fits best – the closer the price is to support, the better the risk/reward.",
+      strong_title: "Strongest green monthly candles", col_month_change: "Price in month", col_volume: "Volume", col_score: "Strength",
+      strong_note: "Ranked by strength: volume above the 6-month average (in %) plus the month's price gain. ★ = also in the GROWleads scan.",
       ideas_title: "Put ideas from the option chain", no_ideas: "No put idea meets all rules today.",
       idea_line: (i) => `Bid ${n(i.bid)} / Ask ${n(i.ask)} · delta ≈ ${n(Math.abs(i.delta_est))} · ${n(i.distance_pct, 1)} % below price · ≈ ${n(i.annual_pct, 1)} % p.a.`,
       table_title: "Strike prices for stocks and ETFs", search: "Search ticker", all_assets: "Stocks & ETFs", stocks: "Stocks", etfs: "ETFs",
@@ -116,6 +120,12 @@
     const near = [...rows].sort((a, b) => (a.status !== "check_put") - (b.status !== "check_put") || (a.distance_pct ?? 999) - (b.distance_pct ?? 999)).slice(0, 6);
     $("near").innerHTML = near.map((r) => `<div class="card"><div class="t">${esc(r.ticker)} <span class="sub" style="display:inline">${esc(t[r.asset])}${r.signal_source === "growleads" ? ' <span class="star">★</span>' : ""}</span></div>
       <span class="k">${n(r.strike_max)} ${esc(r.currency)}</span><p>${n(r.distance_pct, 1)} % · ${esc(t.status[r.status] || r.status)}</p></div>`).join("");
+
+    const strong = data.strongest || [];
+    $("strong-block").hidden = !strong.length;
+    $("strong").innerHTML = strong.map((r, i) => `<tr><td>${i + 1}</td>
+      <td><b>${esc(r.ticker)}</b>${r.growleads ? ' <span class="star">★</span>' : ""}<span class="sub">${esc(t[r.asset])}</span></td>
+      <td class="num d-near">+${n(r.change_pct, 1)} %</td><td class="num">${n(r.volume_ratio, 1)} ×</td><td class="num"><b>${n(r.score, 0)}</b></td></tr>`).join("");
 
     const ideas = data.ideas || [];
     $("ideas").innerHTML = ideas.length
