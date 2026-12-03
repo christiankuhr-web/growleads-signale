@@ -11,12 +11,13 @@
       near_title: "Am nächsten an der Unterstützung",
       near_note: "Hier passt ein Put am ehesten – je näher der Kurs an der Unterstützung, desto besser das Chance-Risiko.",
       strong_title: "Stärkste grüne Monatskerzen", col_month_change: "Kurs im Monat", col_volume: "Volumen", col_score: "Stärke",
-      strong_note: "Rangliste nach Stärke: Volumen über dem 6-Monats-Schnitt (in %) plus Kursplus des Monats. ★ = auch im GROWleads-Scan.",
+      strong_note: "Rangliste nach Stärke: Volumen über dem 6-Monats-Schnitt (in %) plus Kursplus des Monats. ★ = auch im GROWleads-Scan. Quartal = letzte abgeschlossene Quartalskerze (nur Hinweis).",
       ideas_title: "Put-Ideen aus der Optionskette", no_ideas: "Heute keine Put-Idee, die alle Regeln erfüllt.",
       idea_line: (i) => `Geld ${n(i.bid)} / Brief ${n(i.ask)} · Delta ≈ ${n(Math.abs(i.delta_est))} · ${n(i.distance_pct, 1)} % unter Kurs · ≈ ${n(i.annual_pct, 1)} % p. a.`,
       table_title: "Strikepreise für Aktien und ETFs", search: "Ticker suchen", all_assets: "Aktien & ETFs", stocks: "Aktien", etfs: "ETFs",
       all_status: "Alle Status", max_dist: "Abstand bis", only_gl: "nur GROWleads-Signal",
       col_value: "Wert", col_close: "Kurs", col_strike: "Strike höchstens", col_support: "Unterstützung", col_dist: "Abstand", col_status: "Status",
+      col_quarter: "Quartal", qc: { green: "grün", red: "rot", none: "ohne Farbsignal", unavailable: "nicht prüfbar" }, prov: "vorläufig",
       stock: "Aktie", etf: "ETF", src_gl: "Signal: GROWleads", src_calc: "Signal aus Kursen berechnet",
       status: { check_put: "Put prüfen", wait_pullback: "Rücksetzer abwarten", wait_trend: "Trend abwarten", confirm_breakout: "Ausbruch bestätigen", wait: "Abwarten" },
       table_note: (s, e) => `Nicht gelistet: ${s} Werte mit gebrochener Unterstützung, ${e} durch andere Regeln ausgeschlossen. Strike höchstens = Unterstützung minus Sicherheitsabstand (tiefer erlaubt, höher nicht). ★ = Signal direkt von GROWleads.`,
@@ -28,6 +29,8 @@
       rules_title: "Die Regeln dahinter",
       rules: (r) => [
         "GROWleads-Regel: nur Aktien und ETFs mit grüner Monatskerze bei erhöhtem Volumen (UpVolume im letzten abgeschlossenen Monat) – gilt für jeden Put, auch für einen Kontrakt. ETFs bevorzugt.",
+        "Quartalskerze: Das letzte abgeschlossene Quartal wird nach derselben Regel eingefärbt – nur als Hinweis. Für einen Put zählt allein die grüne Monatskerze.",
+        "Status je Kerze: grün oder rot (Kurs höher oder tiefer bei erhöhtem Volumen), ohne Farbsignal, vorläufig (Kerze läuft noch, mit Datum), nicht prüfbar (Daten fehlen).",
         `Strike höchstens: GROWleads-Chartmarke, sonst berechnete Unterstützung minus ${n(r.margin_pct, 0)} %.`,
         `Cash-gesicherte Puts verkaufen (Limit-Order): Laufzeit ${r.dte_min}–${r.dte_max} Tage · |Delta| ${n(r.delta_min)}–${n(r.delta_max)} · Geld-Brief-Spanne höchstens ${n(r.spread_pct, 0)} % der Mitte.`,
         "Keine Quartalszahlen vor dem Verfall. Andienung muss gewollt sein – nur Werte, die man zu diesem Preis gern hätte.",
@@ -46,12 +49,13 @@
       near_title: "Closest to support",
       near_note: "This is where a put fits best – the closer the price is to support, the better the risk/reward.",
       strong_title: "Strongest green monthly candles", col_month_change: "Price in month", col_volume: "Volume", col_score: "Strength",
-      strong_note: "Ranked by strength: volume above the 6-month average (in %) plus the month's price gain. ★ = also in the GROWleads scan.",
+      strong_note: "Ranked by strength: volume above the 6-month average (in %) plus the month's price gain. ★ = also in the GROWleads scan. Quarter = last completed quarterly candle (information only).",
       ideas_title: "Put ideas from the option chain", no_ideas: "No put idea meets all rules today.",
       idea_line: (i) => `Bid ${n(i.bid)} / Ask ${n(i.ask)} · delta ≈ ${n(Math.abs(i.delta_est))} · ${n(i.distance_pct, 1)} % below price · ≈ ${n(i.annual_pct, 1)} % p.a.`,
       table_title: "Strike prices for stocks and ETFs", search: "Search ticker", all_assets: "Stocks & ETFs", stocks: "Stocks", etfs: "ETFs",
       all_status: "All statuses", max_dist: "Distance up to", only_gl: "GROWleads signal only",
       col_value: "Symbol", col_close: "Price", col_strike: "Max. strike", col_support: "Support", col_dist: "Distance", col_status: "Status",
+      col_quarter: "Quarter", qc: { green: "green", red: "red", none: "no colour signal", unavailable: "not checkable" }, prov: "provisional",
       stock: "Stock", etf: "ETF", src_gl: "Signal: GROWleads", src_calc: "Signal computed from prices",
       status: { check_put: "Check put", wait_pullback: "Wait for pullback", wait_trend: "Wait for trend", confirm_breakout: "Confirm breakout", wait: "Wait" },
       table_note: (s, e) => `Not listed: ${s} with broken support, ${e} excluded by other rules. Max. strike = support minus safety margin (lower is fine, higher is not). ★ = signal straight from GROWleads.`,
@@ -63,6 +67,8 @@
       rules_title: "The rules behind it",
       rules: (r) => [
         "GROWleads rule: only stocks and ETFs with a green monthly candle on higher volume (UpVolume in the last completed month) – applies to every put, even a single contract. ETFs preferred.",
+        "Quarterly candle: the last completed quarter is coloured by the same rule – for information only. A put requires the green monthly candle.",
+        "Status per candle: green or red (price higher or lower on increased volume), no colour signal, provisional (candle still running, with date), not checkable (data missing).",
         `Max. strike: GROWleads chart level, otherwise computed support minus ${n(r.margin_pct, 0)} %.`,
         `Sell cash-secured puts (limit order): ${r.dte_min}–${r.dte_max} days to expiry · |delta| ${n(r.delta_min)}–${n(r.delta_max)} · bid-ask spread at most ${n(r.spread_pct, 0)} % of mid.`,
         "No earnings before expiry. Assignment must be welcome – only names you would like to own at that price.",
@@ -125,7 +131,7 @@
     $("strong-block").hidden = !strong.length;
     $("strong").innerHTML = strong.map((r, i) => `<tr><td>${i + 1}</td>
       <td><b>${esc(r.ticker)}</b>${r.growleads ? ' <span class="star">★</span>' : ""}<span class="sub">${esc(t[r.asset])}</span></td>
-      <td class="num d-near">+${n(r.change_pct, 1)} %</td><td class="num">${n(r.volume_ratio, 1)} ×</td><td class="num"><b>${n(r.score, 0)}</b></td></tr>`).join("");
+      <td class="num d-near">+${n(r.change_pct, 1)} %</td><td class="num">${n(r.volume_ratio, 1)} ×</td><td class="num"><b>${n(r.score, 0)}</b></td><td>${qcell(r, false)}</td></tr>`).join("");
 
     const ideas = data.ideas || [];
     $("ideas").innerHTML = ideas.length
@@ -145,6 +151,17 @@
     $("rules").innerHTML = t.rules(data.rules || {}).map((x) => `<li>${esc(x)}</li>`).join("");
   }
 
+  function qcell(r, withRunning) {
+    const t = T[lang];
+    if (!r.q_status) return "–";
+    const q = r.q_period ? r.q_period.slice(-2) + " " : "";
+    let out = `<span class="qc ${esc(r.q_status)}">${esc(q + (t.qc[r.q_status] || r.q_status))}</span>`;
+    if (withRunning && r.qr_status && r.qr_period) {
+      out += `<span class="sub">${esc(r.qr_period.slice(-2))} ${esc(t.prov)}: ${esc(t.qc[r.qr_status] || r.qr_status)} (${date(r.qr_observed)})</span>`;
+    }
+    return out;
+  }
+
   function renderTable() {
     const t = T[lang], rows = ((data.upvolume || {}).rows || []).slice();
     const q = $("f-search").value.trim().toUpperCase(), asset = $("f-asset").value, st = $("f-status").value;
@@ -161,8 +178,9 @@
       <td class="num"><span class="strike">${n(r.strike_max)}</span></td>
       <td class="hide-s">${n(r.support_low)}${r.support_high !== r.support_low ? "–" + n(r.support_high) : ""}</td>
       <td class="num ${distClass(r.distance_pct)}">${n(r.distance_pct, 1)} %</td>
-      <td><span class="tag ${r.status === "check_put" ? "ok" : "wait"}">${esc(t.status[r.status] || r.status)}</span></td></tr>`).join("")
-      : `<tr><td colspan="6" class="muted">${esc(t.none)}</td></tr>`;
+      <td><span class="tag ${r.status === "check_put" ? "ok" : "wait"}">${esc(t.status[r.status] || r.status)}</span></td>
+      <td class="hide-s">${qcell(r, true)}</td></tr>`).join("")
+      : `<tr><td colspan="7" class="muted">${esc(t.none)}</td></tr>`;
   }
 
   document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => {

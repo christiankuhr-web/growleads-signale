@@ -79,6 +79,8 @@ table.grid { width: 100%; border-collapse: collapse; font-size: 14px; }
 .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .tag.ok { background: var(--up-soft); color: var(--up); } .tag.wait { background: var(--warn-soft); color: var(--warn); }
 .d-near { color: var(--up); font-weight: 700; } .d-mid { color: var(--warn); font-weight: 600; } .d-far { color: var(--muted); }
+.qc { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; white-space: nowrap; background: #edf1f5; color: var(--muted); }
+.qc.green { background: var(--up-soft); color: var(--up); } .qc.red { background: var(--down-soft); color: var(--down); }
 .star { color: #d6a03c; } .sub { display: block; font-size: 12px; color: var(--muted); }
 
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
