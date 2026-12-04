@@ -97,6 +97,21 @@
       <div class="chips" id="scan-down"></div>
       <div id="levels-block"><h3 data-i18n="levels">Unterstützungen laut GROWleads</h3><div class="cards" id="levels"></div></div>
     </section>
+    <section class="block" id="sym-block" hidden>
+      <h2 id="sym-title"></h2>
+      <p class="muted" id="sym-note"></p>
+      <div class="chips" id="sym-groups"></div>
+      <div class="filters">
+        <select id="sym-group"></select>
+        <label class="range"><span data-i18n="max_dist">Abstand bis</span> <b id="sym-dist-val"></b>
+          <input type="range" id="sym-dist" min="1" max="20" step="1" value="5"></label>
+      </div>
+      <div class="table-wrap"><table class="grid"><thead><tr>
+        <th data-i18n="col_value">Wert</th><th class="num" data-i18n="col_close">Kurs</th><th class="num" data-i18n="col_strike">Strike höchstens</th>
+        <th class="hide-s" data-i18n="col_support">Unterstützung</th><th class="num" data-i18n="col_dist">Abstand</th><th data-i18n="col_quarter">Quartal</th>
+      </tr></thead><tbody id="sym-rows"></tbody></table></div>
+      <p class="muted small" id="sym-marked"></p>
+    </section>
   </div>
 
   <div id="view-rules" class="view" hidden>

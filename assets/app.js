@@ -18,6 +18,11 @@
       all_status: "Alle Status", max_dist: "Abstand bis", only_gl: "nur GROWleads-Signal",
       col_value: "Wert", col_close: "Kurs", col_strike: "Strike höchstens", col_support: "Unterstützung", col_dist: "Abstand", col_status: "Status",
       col_quarter: "Quartal", qc: { green: "grün", red: "rot", none: "ohne Farbsignal", unavailable: "nicht prüfbar" }, prov: "vorläufig",
+      sym_title: (m, n) => `Gerolds Symbolliste: grüne Monatskerzen ${m} (${n} Werte)`,
+      sym_note: "Zusätzliche Aktien und ETFs aus Gerolds Liste (Russell 2000, S&P 500, Auswahl). Nur Beobachtung: aus Kursen berechnet, ohne Optionskette – Laufzeit, Delta und Prämie selbst prüfen.",
+      sym_group: (g, v) => `${g}: ${v.green} grün · ${v.red} rot · ${v.total} Werte`,
+      groups: { all: "Alle Gruppen", sp500: "S&P 500", russell2000: "Russell 2000", selected: "Auswahl", etf: "ETF" },
+      sym_marked: (l) => `In der Liste grün markiert: ${l}`, month_word: "Monat",
       stock: "Aktie", etf: "ETF", src_gl: "Signal: GROWleads", src_calc: "Signal aus Kursen berechnet",
       status: { check_put: "Put prüfen", wait_pullback: "Rücksetzer abwarten", wait_trend: "Trend abwarten", confirm_breakout: "Ausbruch bestätigen", wait: "Abwarten" },
       table_note: (s, e) => `Nicht gelistet: ${s} Werte mit gebrochener Unterstützung, ${e} durch andere Regeln ausgeschlossen. Strike höchstens = Unterstützung minus Sicherheitsabstand (tiefer erlaubt, höher nicht). ★ = Signal direkt von GROWleads.`,
@@ -56,6 +61,11 @@
       all_status: "All statuses", max_dist: "Distance up to", only_gl: "GROWleads signal only",
       col_value: "Symbol", col_close: "Price", col_strike: "Max. strike", col_support: "Support", col_dist: "Distance", col_status: "Status",
       col_quarter: "Quarter", qc: { green: "green", red: "red", none: "no colour signal", unavailable: "not checkable" }, prov: "provisional",
+      sym_title: (m, n) => `Gerold's symbol list: green monthly candles ${m} (${n} symbols)`,
+      sym_note: "Additional stocks and ETFs from Gerold's list (Russell 2000, S&P 500, selection). Watch only: computed from prices, without option chain – check expiry, delta and premium yourself.",
+      sym_group: (g, v) => `${g}: ${v.green} green · ${v.red} red · ${v.total} symbols`,
+      groups: { all: "All groups", sp500: "S&P 500", russell2000: "Russell 2000", selected: "Selection", etf: "ETF" },
+      sym_marked: (l) => `Marked green in the list: ${l}`, month_word: "month",
       stock: "Stock", etf: "ETF", src_gl: "Signal: GROWleads", src_calc: "Signal computed from prices",
       status: { check_put: "Check put", wait_pullback: "Wait for pullback", wait_trend: "Wait for trend", confirm_breakout: "Confirm breakout", wait: "Wait" },
       table_note: (s, e) => `Not listed: ${s} with broken support, ${e} excluded by other rules. Max. strike = support minus safety margin (lower is fine, higher is not). ★ = signal straight from GROWleads.`,
@@ -149,6 +159,30 @@
     $("levels-block").hidden = !lv.length;
     $("levels").innerHTML = lv.map((l) => `<div class="card"><div class="t">${esc(l.ticker)}</div><p>${esc(t.level_line(l))}</p></div>`).join("");
     $("rules").innerHTML = t.rules(data.rules || {}).map((x) => `<li>${esc(x)}</li>`).join("");
+    renderSymbols();
+  }
+
+  function renderSymbols() {
+    const t = T[lang], sl = data && data.symbol_list;
+    $("sym-block").hidden = !sl;
+    if (!sl) return;
+    $("sym-title").textContent = t.sym_title(sl.month || "", sl.total || 0);
+    $("sym-note").textContent = t.sym_note;
+    $("sym-groups").innerHTML = Object.entries(sl.by_group || {}).map(([g, v]) => `<span class="chip up">${esc(t.sym_group(t.groups[g] || g, v))}</span>`).join("");
+    const sel = $("sym-group"), cur = sel.value || "all";
+    sel.innerHTML = ["all", ...Object.keys(sl.by_group || {})].map((g) => `<option value="${g}">${esc(t.groups[g] || g)}</option>`).join("");
+    sel.value = cur;
+    const maxD = Number($("sym-dist").value);
+    $("sym-dist-val").textContent = maxD + " %";
+    const rows = (sl.rows || []).filter((r) => (sel.value === "all" || r.group === sel.value) && (r.distance_pct ?? 999) <= maxD);
+    $("sym-rows").innerHTML = rows.length ? rows.map((r) => `<tr>
+      <td><b>${esc(r.ticker)}</b><span class="sub">${esc(t.groups[r.group] || r.group)}</span></td>
+      <td class="num">${n(r.close)}</td><td class="num"><span class="strike">${n(r.strike_max)}</span></td>
+      <td class="hide-s">${n(r.support_low)}${r.support_high !== r.support_low ? "–" + n(r.support_high) : ""}</td>
+      <td class="num ${distClass(r.distance_pct)}">${n(r.distance_pct, 1)} %</td><td>${qcell(r, true)}</td></tr>`).join("")
+      : `<tr><td colspan="6" class="muted">${esc(t.none)}</td></tr>`;
+    const mk = (sl.marked || []).map((m) => `${m.ticker} (${t.month_word}: ${t.qc[m.m_status] || m.m_status})`).join(" · ");
+    $("sym-marked").textContent = mk ? t.sym_marked(mk) : "";
   }
 
   function qcell(r, withRunning) {
@@ -191,6 +225,7 @@
     ["today", "scan", "rules"].forEach((v) => { $("view-" + v).hidden = v !== b.dataset.view; });
   }));
   ["f-search", "f-asset", "f-status", "f-dist", "f-gl"].forEach((id) => $(id).addEventListener("input", renderTable));
+  ["sym-group", "sym-dist"].forEach((id) => $(id).addEventListener("input", renderSymbols));
   document.querySelectorAll("th[data-sort]").forEach((th) => th.addEventListener("click", () => {
     state.asc = state.sort === th.dataset.sort ? !state.asc : true; state.sort = th.dataset.sort; renderTable();
   }));
