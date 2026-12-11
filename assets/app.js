@@ -16,7 +16,7 @@
       idea_line: (i) => `Geld ${n(i.bid)} / Brief ${n(i.ask)} · Delta ≈ ${n(Math.abs(i.delta_est))} · ${n(i.distance_pct, 1)} % unter Kurs · ≈ ${n(i.annual_pct, 1)} % p. a.`,
       table_title: "Strikepreise für Aktien und ETFs", search: "Ticker suchen", all_assets: "Aktien & ETFs", stocks: "Aktien", etfs: "ETFs",
       all_status: "Alle Status", max_dist: "Abstand bis", only_gl: "nur GROWleads-Signal",
-      col_value: "Wert", col_close: "Kurs", col_strike: "Strike höchstens", col_support: "Unterstützung", col_dist: "Abstand", col_status: "Status",
+      col_value: "Wert", col_close: "Kurs", col_strike: "Strike höchstens", col_gerold: "Gerold (Tief Monatskerze)", col_support: "Unterstützung", col_dist: "Abstand", col_status: "Status",
       col_quarter: "Quartal", qc: { green: "grün", red: "rot", none: "ohne Farbsignal", unavailable: "nicht prüfbar" }, prov: "vorläufig",
       sym_title: (m, n) => `Gerolds Symbolliste: grüne Monatskerzen ${m} (${n} Werte)`,
       sym_note: "Zusätzliche Aktien und ETFs aus Gerolds Liste (Russell 2000, S&P 500, Auswahl). Nur Beobachtung: aus Kursen berechnet, ohne Optionskette – Laufzeit, Delta und Prämie selbst prüfen.",
@@ -25,7 +25,7 @@
       sym_marked: (l) => `In der Liste grün markiert: ${l}`, month_word: "Monat",
       stock: "Aktie", etf: "ETF", src_gl: "Signal: GROWleads", src_calc: "Signal aus Kursen berechnet",
       status: { check_put: "Put prüfen", wait_pullback: "Rücksetzer abwarten", wait_trend: "Trend abwarten", confirm_breakout: "Ausbruch bestätigen", wait: "Abwarten" },
-      table_note: (s, e) => `Nicht gelistet: ${s} Werte mit gebrochener Unterstützung, ${e} durch andere Regeln ausgeschlossen. Strike höchstens = Unterstützung minus Sicherheitsabstand (tiefer erlaubt, höher nicht). ★ = Signal direkt von GROWleads.`,
+      table_note: (s, e) => `Nicht gelistet: ${s} Werte mit gebrochener Unterstützung, ${e} durch andere Regeln ausgeschlossen. Strike höchstens = Unterstützung minus Sicherheitsabstand (tiefer erlaubt, höher nicht). Gerold = Tief der grünen Monatskerze, Verfall zum Monatsende (Variante nach Gerold). ★ = Signal direkt von GROWleads.`,
       none: "Keine Werte für diese Filter.",
       scan_title: (m) => `GROWleads Monats-Scan ${m}`,
       scan_note: "Institutionelles Volumen auf Monatsbasis: Grün = UpVolume, Rot = DownVolume. Puts nur auf grüne Werte, Strike unter der Unterstützung.",
@@ -59,7 +59,7 @@
       idea_line: (i) => `Bid ${n(i.bid)} / Ask ${n(i.ask)} · delta ≈ ${n(Math.abs(i.delta_est))} · ${n(i.distance_pct, 1)} % below price · ≈ ${n(i.annual_pct, 1)} % p.a.`,
       table_title: "Strike prices for stocks and ETFs", search: "Search ticker", all_assets: "Stocks & ETFs", stocks: "Stocks", etfs: "ETFs",
       all_status: "All statuses", max_dist: "Distance up to", only_gl: "GROWleads signal only",
-      col_value: "Symbol", col_close: "Price", col_strike: "Max. strike", col_support: "Support", col_dist: "Distance", col_status: "Status",
+      col_value: "Symbol", col_close: "Price", col_strike: "Max. strike", col_gerold: "Gerold (monthly candle low)", col_support: "Support", col_dist: "Distance", col_status: "Status",
       col_quarter: "Quarter", qc: { green: "green", red: "red", none: "no colour signal", unavailable: "not checkable" }, prov: "provisional",
       sym_title: (m, n) => `Gerold's symbol list: green monthly candles ${m} (${n} symbols)`,
       sym_note: "Additional stocks and ETFs from Gerold's list (Russell 2000, S&P 500, selection). Watch only: computed from prices, without option chain – check expiry, delta and premium yourself.",
@@ -68,7 +68,7 @@
       sym_marked: (l) => `Marked green in the list: ${l}`, month_word: "month",
       stock: "Stock", etf: "ETF", src_gl: "Signal: GROWleads", src_calc: "Signal computed from prices",
       status: { check_put: "Check put", wait_pullback: "Wait for pullback", wait_trend: "Wait for trend", confirm_breakout: "Confirm breakout", wait: "Wait" },
-      table_note: (s, e) => `Not listed: ${s} with broken support, ${e} excluded by other rules. Max. strike = support minus safety margin (lower is fine, higher is not). ★ = signal straight from GROWleads.`,
+      table_note: (s, e) => `Not listed: ${s} with broken support, ${e} excluded by other rules. Max. strike = support minus safety margin (lower is fine, higher is not). Gerold = low of the green monthly candle, expiry at month end (Gerold's variant). ★ = signal straight from GROWleads.`,
       none: "No values for these filters.",
       scan_title: (m) => `GROWleads monthly scan ${m}`,
       scan_note: "Institutional volume on a monthly basis: green = UpVolume, red = DownVolume. Puts only on green values, strike below support.",
@@ -177,10 +177,10 @@
     const rows = (sl.rows || []).filter((r) => (sel.value === "all" || r.group === sel.value) && (r.distance_pct ?? 999) <= maxD);
     $("sym-rows").innerHTML = rows.length ? rows.map((r) => `<tr>
       <td><b>${esc(r.ticker)}</b><span class="sub">${esc(t.groups[r.group] || r.group)}</span></td>
-      <td class="num">${n(r.close)}</td><td class="num"><span class="strike">${n(r.strike_max)}</span></td>
+      <td class="num">${n(r.close)}</td><td class="num"><span class="strike">${n(r.strike_max)}</span></td><td class="num">${n(r.candle_low)}</td>
       <td class="hide-s">${n(r.support_low)}${r.support_high !== r.support_low ? "–" + n(r.support_high) : ""}</td>
       <td class="num ${distClass(r.distance_pct)}">${n(r.distance_pct, 1)} %</td><td>${qcell(r, true)}</td></tr>`).join("")
-      : `<tr><td colspan="6" class="muted">${esc(t.none)}</td></tr>`;
+      : `<tr><td colspan="7" class="muted">${esc(t.none)}</td></tr>`;
     const mk = (sl.marked || []).map((m) => `${m.ticker} (${t.month_word}: ${t.qc[m.m_status] || m.m_status})`).join(" · ");
     $("sym-marked").textContent = mk ? t.sym_marked(mk) : "";
   }
@@ -210,11 +210,12 @@
       <td><b>${esc(r.ticker)}</b>${r.signal_source === "growleads" ? ' <span class="star" title="GROWleads">★</span>' : ""}<span class="sub">${esc(t[r.asset])}</span></td>
       <td class="num">${n(r.close)}</td>
       <td class="num"><span class="strike">${n(r.strike_max)}</span></td>
+      <td class="num">${n(r.gerold_strike)}</td>
       <td class="hide-s">${n(r.support_low)}${r.support_high !== r.support_low ? "–" + n(r.support_high) : ""}</td>
       <td class="num ${distClass(r.distance_pct)}">${n(r.distance_pct, 1)} %</td>
       <td><span class="tag ${r.status === "check_put" ? "ok" : "wait"}">${esc(t.status[r.status] || r.status)}</span></td>
       <td class="hide-s">${qcell(r, true)}</td></tr>`).join("")
-      : `<tr><td colspan="7" class="muted">${esc(t.none)}</td></tr>`;
+      : `<tr><td colspan="8" class="muted">${esc(t.none)}</td></tr>`;
   }
 
   document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => {
