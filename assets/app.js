@@ -16,7 +16,13 @@
       idea_line: (i) => `Geld ${n(i.bid)} / Brief ${n(i.ask)} · Delta ≈ ${n(Math.abs(i.delta_est))} · ${n(i.distance_pct, 1)} % unter Kurs · ≈ ${n(i.annual_pct, 1)} % p. a.`,
       table_title: "Strikepreise für Aktien und ETFs", search: "Ticker suchen", all_assets: "Aktien & ETFs", stocks: "Aktien", etfs: "ETFs",
       all_status: "Alle Status", max_dist: "Abstand bis", only_gl: "nur GROWleads-Signal",
-      col_value: "Wert", col_close: "Kurs", col_strike: "Strike höchstens", col_gerold: "Gerold (Tief Monatskerze)", col_support: "Unterstützung", col_dist: "Abstand", col_status: "Status",
+      col_value: "Wert", col_close: "Kurs", col_strike: "Strike höchstens", col_gerold: "Gerold (Tief Monatskerze)", col_reason: "Ausgeschlossen, weil",
+      excl_title: (m) => `UpVolume ${m}, aber ausgeschlossen`,
+      excl_note: "Grüne Monatskerze, aber mindestens eine Regel ist nicht erfüllt – nur zur Beobachtung, kein Put. Sortiert nach Abstand zur Unterstützung.",
+      reason: { uptrend_18m: "kein Aufwärtstrend über 18 Monate", earnings_beats: "Quartalszahlen nicht 4× übertroffen", pe_trailing: "KGV zu hoch", pe_forward: "KGV zu hoch",
+        support_zone: "keine passende Unterstützung", rich_premium: "Prämie zu niedrig", spread: "Optionskette zu dünn", open_interest: "Optionskette zu dünn",
+        volume: "Optionskette zu dünn", delta: "kein Put mit passendem Delta", break_even: "kein Put mit passendem Abstand", other: "weitere Regel nicht erfüllt" },
+      col_support: "Unterstützung", col_dist: "Abstand", col_status: "Status",
       col_quarter: "Quartal", qc: { green: "grün", red: "rot", none: "ohne Farbsignal", unavailable: "nicht prüfbar" }, prov: "vorläufig",
       sym_title: (m, n) => `Gerolds Symbolliste: grüne Monatskerzen ${m} (${n} Werte)`,
       sym_note: "Zusätzliche Aktien und ETFs aus Gerolds Liste (Russell 2000, S&P 500, Auswahl). Nur Beobachtung: aus Kursen berechnet, ohne Optionskette – Laufzeit, Delta und Prämie selbst prüfen.",
@@ -59,7 +65,13 @@
       idea_line: (i) => `Bid ${n(i.bid)} / Ask ${n(i.ask)} · delta ≈ ${n(Math.abs(i.delta_est))} · ${n(i.distance_pct, 1)} % below price · ≈ ${n(i.annual_pct, 1)} % p.a.`,
       table_title: "Strike prices for stocks and ETFs", search: "Search ticker", all_assets: "Stocks & ETFs", stocks: "Stocks", etfs: "ETFs",
       all_status: "All statuses", max_dist: "Distance up to", only_gl: "GROWleads signal only",
-      col_value: "Symbol", col_close: "Price", col_strike: "Max. strike", col_gerold: "Gerold (monthly candle low)", col_support: "Support", col_dist: "Distance", col_status: "Status",
+      col_value: "Symbol", col_close: "Price", col_strike: "Max. strike", col_gerold: "Gerold (monthly candle low)", col_reason: "Excluded because",
+      excl_title: (m) => `UpVolume ${m}, but excluded`,
+      excl_note: "Green monthly candle, but at least one rule is not met – watch only, no put. Sorted by distance to support.",
+      reason: { uptrend_18m: "no 18-month uptrend", earnings_beats: "earnings not beaten 4×", pe_trailing: "P/E too high", pe_forward: "P/E too high",
+        support_zone: "no suitable support", rich_premium: "premium too low", spread: "option chain too thin", open_interest: "option chain too thin",
+        volume: "option chain too thin", delta: "no put with suitable delta", break_even: "no put with suitable distance", other: "another rule not met" },
+      col_support: "Support", col_dist: "Distance", col_status: "Status",
       col_quarter: "Quarter", qc: { green: "green", red: "red", none: "no colour signal", unavailable: "not checkable" }, prov: "provisional",
       sym_title: (m, n) => `Gerold's symbol list: green monthly candles ${m} (${n} symbols)`,
       sym_note: "Additional stocks and ETFs from Gerold's list (Russell 2000, S&P 500, selection). Watch only: computed from prices, without option chain – check expiry, delta and premium yourself.",
@@ -150,6 +162,17 @@
 
     renderTable();
     $("table-note").textContent = t.table_note(up.setup, up.excluded);
+    const ex = up.excluded_rows || [];
+    $("excl-block").hidden = !ex.length;
+    if (ex.length) {
+      $("excl-title").textContent = t.excl_title(up.month);
+      $("excl-note").textContent = t.excl_note;
+      $("excl-rows").innerHTML = ex.map((r) => `<tr>
+        <td><b>${esc(r.ticker)}</b>${r.signal_source === "growleads" ? ' <span class="star" title="GROWleads">★</span>' : ""}<span class="sub">${esc(t[r.asset])}</span></td>
+        <td class="num"><span class="strike">${n(r.strike_max)}</span></td><td class="num">${n(r.gerold_strike)}</td>
+        <td class="num ${distClass(r.distance_pct)}">${n(r.distance_pct, 1)} %</td>
+        <td>${esc([...new Set((r.reasons || []).map((c) => t.reason[c] || t.reason.other))].join(", "))}</td></tr>`).join("");
+    }
 
     const sc = data.monthly_scan;
     $("scan-title").textContent = sc ? t.scan_title(sc.month) : t.tab_scan;
