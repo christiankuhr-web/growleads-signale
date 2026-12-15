@@ -19,7 +19,7 @@
       col_value: "Wert", col_close: "Kurs", col_strike: "Strike höchstens", col_gerold: "Gerold (Tief Monatskerze)", col_reason: "Ausgeschlossen, weil",
       excl_title: (m) => `UpVolume ${m}, aber ausgeschlossen`,
       excl_note: "Grüne Monatskerze, aber mindestens eine Regel ist nicht erfüllt – nur zur Beobachtung, kein Put. Sortiert nach Abstand zur Unterstützung.",
-      reason: { uptrend_18m: "kein Aufwärtstrend über 18 Monate", earnings_beats: "Quartalszahlen nicht 4× übertroffen", pe_trailing: "KGV zu hoch", pe_forward: "KGV zu hoch",
+      reason: { uptrend_18m: "kein Aufwärtstrend über 18 Monate", monthly_strength: "keine Stärke (Volumen über Schnitt + Kursplus)", earnings_beats: "Quartalszahlen nicht 4× übertroffen", pe_trailing: "KGV zu hoch", pe_forward: "KGV zu hoch",
         support_zone: "keine passende Unterstützung", rich_premium: "Prämie zu niedrig", spread: "Optionskette zu dünn", open_interest: "Optionskette zu dünn",
         volume: "Optionskette zu dünn", delta: "kein Put mit passendem Delta", break_even: "kein Put mit passendem Abstand", other: "weitere Regel nicht erfüllt" },
       col_support: "Unterstützung", col_dist: "Abstand", col_status: "Status",
@@ -40,6 +40,7 @@
       rules_title: "Die Regeln dahinter",
       rules: (r) => [
         "GROWleads-Regel: nur Aktien und ETFs mit grüner Monatskerze bei erhöhtem Volumen (UpVolume im letzten abgeschlossenen Monat) – gilt für jeden Put, auch für einen Kontrakt. ETFs bevorzugt.",
+        "Stärke-Regel (Gerold, 15.12.2026): Eine Put-Idee nur, wenn die letzte Monatskerze Stärke zeigt – Volumen über dem Monatsschnitt UND Kursplus im Monat. Alles andere ist kein Trade.",
         "Quartalskerze: Das letzte abgeschlossene Quartal wird nach derselben Regel eingefärbt – nur als Hinweis. Für einen Put zählt allein die grüne Monatskerze.",
         "Status je Kerze: grün oder rot (Kurs höher oder tiefer bei erhöhtem Volumen), ohne Farbsignal, vorläufig (Kerze läuft noch, mit Datum), nicht prüfbar (Daten fehlen).",
         `Strike höchstens: GROWleads-Chartmarke, sonst berechnete Unterstützung minus ${n(r.margin_pct, 0)} %.`,
@@ -68,7 +69,7 @@
       col_value: "Symbol", col_close: "Price", col_strike: "Max. strike", col_gerold: "Gerold (monthly candle low)", col_reason: "Excluded because",
       excl_title: (m) => `UpVolume ${m}, but excluded`,
       excl_note: "Green monthly candle, but at least one rule is not met – watch only, no put. Sorted by distance to support.",
-      reason: { uptrend_18m: "no 18-month uptrend", earnings_beats: "earnings not beaten 4×", pe_trailing: "P/E too high", pe_forward: "P/E too high",
+      reason: { uptrend_18m: "no 18-month uptrend", monthly_strength: "no strength (volume above average + price gain)", earnings_beats: "earnings not beaten 4×", pe_trailing: "P/E too high", pe_forward: "P/E too high",
         support_zone: "no suitable support", rich_premium: "premium too low", spread: "option chain too thin", open_interest: "option chain too thin",
         volume: "option chain too thin", delta: "no put with suitable delta", break_even: "no put with suitable distance", other: "another rule not met" },
       col_support: "Support", col_dist: "Distance", col_status: "Status",
@@ -89,6 +90,7 @@
       rules_title: "The rules behind it",
       rules: (r) => [
         "GROWleads rule: only stocks and ETFs with a green monthly candle on higher volume (UpVolume in the last completed month) – applies to every put, even a single contract. ETFs preferred.",
+        "Strength rule (Gerold, 15.12.2026): a put idea only when the last monthly candle shows strength – volume above the monthly average AND a price gain in the month. Everything else is no trade.",
         "Quarterly candle: the last completed quarter is coloured by the same rule – for information only. A put requires the green monthly candle.",
         "Status per candle: green or red (price higher or lower on increased volume), no colour signal, provisional (candle still running, with date), not checkable (data missing).",
         `Max. strike: GROWleads chart level, otherwise computed support minus ${n(r.margin_pct, 0)} %.`,
