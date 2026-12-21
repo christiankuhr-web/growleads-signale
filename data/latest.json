@@ -1,7 +1,7 @@
 {
  "version": "1.0",
- "generated_at": "2026-12-18T16:14:46.095274+00:00",
- "trading_day": "2026-12-17",
+ "generated_at": "2026-12-21T16:15:42.656172+00:00",
+ "trading_day": "2026-12-18",
  "run_ok": false,
  "rules": {
   "dte_min": 30,
@@ -14,208 +14,226 @@
  "upvolume": {
   "month": "2026-11",
   "total": 38,
-  "excluded": 31,
-  "setup": 2,
+  "excluded": 27,
+  "setup": 1,
   "rows": [
    {
     "ticker": "VLTO",
     "asset": "stock",
     "currency": "USD",
-    "close": 115.14,
+    "close": 115.45,
     "support_low": 112.77,
     "support_high": 115.0,
     "strike_max": 111.64,
     "gerold_strike": 111.77,
-    "distance_pct": 0.12,
+    "distance_pct": 0.39,
     "status": "wait_trend",
     "signal_source": "computed",
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "none",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
     "ticker": "GEN",
     "asset": "stock",
     "currency": "USD",
-    "close": 30.85,
-    "support_low": 27.73,
-    "support_high": 28.13,
-    "strike_max": 27.45,
+    "close": 32.0,
+    "support_low": 31.65,
+    "support_high": 31.72,
+    "strike_max": 31.33,
     "gerold_strike": 28.88,
-    "distance_pct": 9.67,
+    "distance_pct": 0.88,
     "status": "wait_trend",
     "signal_source": "computed",
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "none",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "AKAM",
+    "asset": "stock",
+    "currency": "USD",
+    "close": 119.17,
+    "support_low": 106.57,
+    "support_high": 107.32,
+    "strike_max": 105.5,
+    "gerold_strike": 77.37,
+    "distance_pct": 11.04,
+    "status": "wait",
+    "signal_source": "computed",
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
    },
    {
     "ticker": "COHR",
     "asset": "stock",
     "currency": "USD",
-    "close": 287.37,
+    "close": 293.34,
     "support_low": 220.68,
     "support_high": 220.68,
     "strike_max": 218.47,
     "gerold_strike": 160.23,
-    "distance_pct": 30.22,
+    "distance_pct": 32.93,
     "status": "wait",
     "signal_source": "computed",
     "q_status": "none",
     "q_period": "2026-Q3",
-    "qr_status": "red",
+    "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
     "ticker": "MPWR",
     "asset": "stock",
     "currency": "USD",
-    "close": 1539.97,
+    "close": 1537.67,
     "support_low": 1123.38,
     "support_high": 1133.83,
     "strike_max": 1112.15,
     "gerold_strike": 1096.23,
-    "distance_pct": 35.82,
-    "status": "wait",
+    "distance_pct": 35.62,
+    "status": "confirm_breakout",
     "signal_source": "computed",
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "none",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
     "ticker": "CIBR",
     "asset": "etf",
     "currency": "USD",
-    "close": 111.6,
+    "close": 116.36,
     "support_low": 78.34,
     "support_high": 78.34,
     "strike_max": 77.56,
     "gerold_strike": 89.88,
-    "distance_pct": 42.46,
-    "status": "wait_pullback",
+    "distance_pct": 48.53,
+    "status": "wait",
     "signal_source": "computed",
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
     "ticker": "BUG",
     "asset": "etf",
     "currency": "USD",
-    "close": 56.64,
+    "close": 59.77,
     "support_low": 37.55,
     "support_high": 37.55,
     "strike_max": 37.18,
     "gerold_strike": 42.08,
-    "distance_pct": 50.82,
-    "status": "wait_pullback",
+    "distance_pct": 59.15,
+    "status": "wait",
     "signal_source": "growleads",
     "q_status": "green",
     "q_period": "2026-Q3",
     "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
     "ticker": "HACK",
     "asset": "etf",
     "currency": "USD",
-    "close": 142.35,
+    "close": 149.29,
     "support_low": 89.59,
     "support_high": 89.59,
     "strike_max": 88.69,
     "gerold_strike": 110.29,
-    "distance_pct": 58.89,
-    "status": "wait_pullback",
+    "distance_pct": 66.64,
+    "status": "wait",
     "signal_source": "growleads",
     "q_status": "green",
     "q_period": "2026-Q3",
     "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
-   },
-   {
-    "ticker": "WCBR",
-    "asset": "etf",
-    "currency": "USD",
-    "close": 53.83,
-    "support_low": 32.44,
-    "support_high": 32.71,
-    "strike_max": 32.12,
-    "gerold_strike": 40.36,
-    "distance_pct": 64.57,
-    "status": "wait_pullback",
-    "signal_source": "growleads",
-    "q_status": "green",
-    "q_period": "2026-Q3",
-    "qr_status": "green",
-    "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
     "ticker": "HWM",
     "asset": "stock",
     "currency": "USD",
-    "close": 240.92,
+    "close": 240.38,
     "support_low": 140.55,
     "support_high": 140.55,
     "strike_max": 139.14,
     "gerold_strike": 200.4,
-    "distance_pct": 71.41,
+    "distance_pct": 71.03,
     "status": "confirm_breakout",
     "signal_source": "computed",
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "WCBR",
+    "asset": "etf",
+    "currency": "USD",
+    "close": 57.06,
+    "support_low": 32.44,
+    "support_high": 32.71,
+    "strike_max": 32.12,
+    "gerold_strike": 40.36,
+    "distance_pct": 74.44,
+    "status": "wait",
+    "signal_source": "growleads",
+    "q_status": "green",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
    }
   ],
   "excluded_rows": [
    {
-    "ticker": "XEL",
+    "ticker": "ED",
     "asset": "stock",
     "currency": "USD",
-    "close": 77.56,
-    "strike_max": 75.32,
-    "gerold_strike": 78.15,
-    "distance_pct": 0.27,
-    "signal_source": "growleads",
+    "close": 114.96,
+    "strike_max": 113.43,
+    "gerold_strike": 115.58,
+    "distance_pct": 0.08,
+    "signal_source": "computed",
     "reasons": [
      "earnings_beats"
     ]
    },
    {
-    "ticker": "TYL",
+    "ticker": "HD",
     "asset": "stock",
     "currency": "USD",
-    "close": 400.01,
-    "strike_max": 389.59,
-    "gerold_strike": 387.0,
-    "distance_pct": 0.3,
+    "close": 332.2,
+    "strike_max": 327.01,
+    "gerold_strike": 330.31,
+    "distance_pct": 0.25,
     "signal_source": "computed",
     "reasons": [
      "uptrend_18m",
-     "earnings_beats"
+     "support_intact"
     ]
    },
    {
     "ticker": "MCD",
     "asset": "stock",
     "currency": "USD",
-    "close": 279.68,
+    "close": 282.6,
     "strike_max": 273.76,
     "gerold_strike": 259.75,
-    "distance_pct": 0.35,
+    "distance_pct": 0.33,
     "signal_source": "growleads",
     "reasons": [
      "uptrend_18m"
@@ -225,38 +243,66 @@
     "ticker": "TSN",
     "asset": "stock",
     "currency": "USD",
-    "close": 62.32,
+    "close": 62.48,
     "strike_max": 61.42,
     "gerold_strike": 56.16,
-    "distance_pct": 0.45,
+    "distance_pct": 0.71,
     "signal_source": "growleads",
     "reasons": [
      "earnings_beats"
     ]
    },
    {
-    "ticker": "HD",
+    "ticker": "XEL",
     "asset": "stock",
     "currency": "USD",
-    "close": 330.11,
-    "strike_max": 319.82,
-    "gerold_strike": 330.31,
-    "distance_pct": 0.98,
-    "signal_source": "computed",
+    "close": 77.96,
+    "strike_max": 75.32,
+    "gerold_strike": 78.15,
+    "distance_pct": 0.79,
+    "signal_source": "growleads",
     "reasons": [
-     "uptrend_18m",
-     "support_intact"
+     "earnings_beats"
     ]
    },
    {
     "ticker": "SO",
     "asset": "stock",
     "currency": "USD",
-    "close": 91.7,
+    "close": 91.78,
     "strike_max": 88.13,
     "gerold_strike": 90.4,
-    "distance_pct": 1.44,
+    "distance_pct": 1.53,
     "signal_source": "growleads",
+    "reasons": [
+     "uptrend_18m",
+     "earnings_beats"
+    ]
+   },
+   {
+    "ticker": "CHTR",
+    "asset": "stock",
+    "currency": "USD",
+    "close": 183.91,
+    "strike_max": 178.58,
+    "gerold_strike": 110.58,
+    "distance_pct": 1.96,
+    "signal_source": "computed",
+    "reasons": [
+     "daily_breakout",
+     "uptrend_18m",
+     "earnings_beats"
+    ]
+   },
+   {
+    "ticker": "TYL",
+    "asset": "stock",
+    "currency": "USD",
+    "close": 407.79,
+    "strike_max": 389.59,
+    "gerold_strike": 387.0,
+    "distance_pct": 2.25,
+    "signal_source": "computed",
     "reasons": [
      "uptrend_18m",
      "earnings_beats"
@@ -266,12 +312,27 @@
     "ticker": "WEC",
     "asset": "stock",
     "currency": "USD",
-    "close": 114.16,
+    "close": 114.63,
     "strike_max": 109.54,
     "gerold_strike": 114.83,
-    "distance_pct": 2.02,
+    "distance_pct": 2.44,
     "signal_source": "computed",
     "reasons": [
+     "earnings_beats",
+     "support_intact"
+    ]
+   },
+   {
+    "ticker": "SYK",
+    "asset": "stock",
+    "currency": "USD",
+    "close": 290.35,
+    "strike_max": 276.49,
+    "gerold_strike": 293.0,
+    "distance_pct": 2.9,
+    "signal_source": "computed",
+    "reasons": [
+     "uptrend_18m",
      "earnings_beats",
      "support_intact"
     ]
@@ -280,37 +341,37 @@
     "ticker": "KIM",
     "asset": "stock",
     "currency": "USD",
-    "close": 24.52,
+    "close": 24.69,
     "strike_max": 23.41,
     "gerold_strike": 24.52,
-    "distance_pct": 2.51,
+    "distance_pct": 3.22,
     "signal_source": "computed",
     "reasons": [
      "earnings_beats"
     ]
    },
    {
-    "ticker": "SYK",
+    "ticker": "VMRK",
     "asset": "stock",
     "currency": "USD",
-    "close": 290.88,
-    "strike_max": 276.49,
-    "gerold_strike": 293.0,
-    "distance_pct": 3.08,
+    "close": 65.72,
+    "strike_max": 61.62,
+    "gerold_strike": 61.12,
+    "distance_pct": 3.89,
     "signal_source": "computed",
     "reasons": [
      "uptrend_18m",
-     "earnings_beats"
+     "pe_forward"
     ]
    },
    {
     "ticker": "MKC",
     "asset": "stock",
     "currency": "USD",
-    "close": 47.0,
+    "close": 47.18,
     "strike_max": 44.22,
     "gerold_strike": 44.67,
-    "distance_pct": 3.52,
+    "distance_pct": 3.92,
     "signal_source": "computed",
     "reasons": [
      "uptrend_18m",
@@ -321,10 +382,10 @@
     "ticker": "VRSN",
     "asset": "stock",
     "currency": "USD",
-    "close": 323.93,
+    "close": 330.67,
     "strike_max": 306.9,
     "gerold_strike": 299.0,
-    "distance_pct": 3.66,
+    "distance_pct": 5.82,
     "signal_source": "computed",
     "reasons": [
      "monthly_strength",
@@ -332,81 +393,26 @@
     ]
    },
    {
-    "ticker": "ED",
-    "asset": "stock",
-    "currency": "USD",
-    "close": 113.86,
-    "strike_max": 106.67,
-    "gerold_strike": 115.58,
-    "distance_pct": 4.07,
-    "signal_source": "computed",
-    "reasons": [
-     "earnings_beats"
-    ]
-   },
-   {
-    "ticker": "VMRK",
-    "asset": "stock",
-    "currency": "USD",
-    "close": 66.26,
-    "strike_max": 61.62,
-    "gerold_strike": 61.12,
-    "distance_pct": 4.74,
-    "signal_source": "computed",
-    "reasons": [
-     "uptrend_18m",
-     "pe_forward"
-    ]
-   },
-   {
-    "ticker": "AKAM",
-    "asset": "stock",
-    "currency": "USD",
-    "close": 112.42,
-    "strike_max": 105.5,
-    "gerold_strike": 77.37,
-    "distance_pct": 4.75,
-    "signal_source": "computed",
-    "reasons": [
-     "delta",
-     "spread"
-    ]
-   },
-   {
     "ticker": "XLP",
     "asset": "etf",
     "currency": "USD",
-    "close": 88.02,
+    "close": 89.14,
     "strike_max": 83.16,
     "gerold_strike": 88.87,
-    "distance_pct": 4.79,
+    "distance_pct": 6.12,
     "signal_source": "growleads",
     "reasons": [
      "rich_premium"
     ]
    },
    {
-    "ticker": "CHTR",
-    "asset": "stock",
-    "currency": "USD",
-    "close": 173.14,
-    "strike_max": 159.09,
-    "gerold_strike": 110.58,
-    "distance_pct": 7.74,
-    "signal_source": "computed",
-    "reasons": [
-     "uptrend_18m",
-     "earnings_beats"
-    ]
-   },
-   {
     "ticker": "XYL",
     "asset": "stock",
     "currency": "USD",
-    "close": 94.69,
+    "close": 94.58,
     "strike_max": 86.53,
     "gerold_strike": 92.71,
-    "distance_pct": 8.11,
+    "distance_pct": 7.98,
     "signal_source": "computed",
     "reasons": [
      "uptrend_18m",
@@ -417,40 +423,24 @@
     "ticker": "MLM",
     "asset": "stock",
     "currency": "USD",
-    "close": 537.23,
+    "close": 545.24,
     "strike_max": 485.15,
     "gerold_strike": 495.11,
-    "distance_pct": 8.51,
+    "distance_pct": 10.13,
     "signal_source": "computed",
     "reasons": [
      "uptrend_18m",
-     "earnings_beats",
-     "support_intact"
-    ]
-   },
-   {
-    "ticker": "TTWO",
-    "asset": "stock",
-    "currency": "USD",
-    "close": 205.49,
-    "strike_max": 185.75,
-    "gerold_strike": 190.34,
-    "distance_pct": 8.93,
-    "signal_source": "growleads",
-    "reasons": [
-     "uptrend_18m",
-     "earnings_beats",
-     "support_intact"
+     "earnings_beats"
     ]
    },
    {
     "ticker": "CLX",
     "asset": "stock",
     "currency": "USD",
-    "close": 108.75,
+    "close": 109.17,
     "strike_max": 95.69,
     "gerold_strike": 88.2,
-    "distance_pct": 10.74,
+    "distance_pct": 11.17,
     "signal_source": "growleads",
     "reasons": [
      "uptrend_18m",
@@ -458,13 +448,28 @@
     ]
    },
    {
+    "ticker": "TTWO",
+    "asset": "stock",
+    "currency": "USD",
+    "close": 210.01,
+    "strike_max": 185.75,
+    "gerold_strike": 190.34,
+    "distance_pct": 11.32,
+    "signal_source": "growleads",
+    "reasons": [
+     "uptrend_18m",
+     "earnings_beats",
+     "support_intact"
+    ]
+   },
+   {
     "ticker": "NRG",
     "asset": "stock",
     "currency": "USD",
-    "close": 106.11,
+    "close": 107.15,
     "strike_max": 85.88,
     "gerold_strike": 79.65,
-    "distance_pct": 20.96,
+    "distance_pct": 22.15,
     "signal_source": "computed",
     "reasons": [
      "daily_run_up",
@@ -477,10 +482,10 @@
     "ticker": "LII",
     "asset": "stock",
     "currency": "USD",
-    "close": 343.69,
+    "close": 345.82,
     "strike_max": 268.48,
     "gerold_strike": 328.45,
-    "distance_pct": 24.59,
+    "distance_pct": 25.37,
     "signal_source": "computed",
     "reasons": [
      "uptrend_18m",
@@ -645,42 +650,66 @@
  "ideas": [],
  "symbol_list": {
   "month": "2026-11",
-  "total": 715,
+  "total": 1042,
   "by_group": {
    "etf": {
-    "total": 4,
+    "total": 7,
     "green": 0,
     "red": 1,
     "none": 3,
-    "unavailable": 0
+    "unavailable": 3
    },
    "russell2000": {
     "total": 600,
     "green": 38,
     "red": 89,
-    "none": 455,
-    "unavailable": 18
+    "none": 454,
+    "unavailable": 19
+   },
+   "sector_etf": {
+    "total": 245,
+    "green": 8,
+    "red": 73,
+    "none": 164,
+    "unavailable": 0
    },
    "selected": {
-    "total": 88,
-    "green": 2,
-    "red": 18,
-    "none": 57,
-    "unavailable": 11
+    "total": 172,
+    "green": 11,
+    "red": 28,
+    "none": 113,
+    "unavailable": 20
    },
    "sp500": {
-    "total": 23,
+    "total": 18,
     "green": 0,
-    "red": 2,
-    "none": 13,
-    "unavailable": 8
+    "red": 3,
+    "none": 15,
+    "unavailable": 0
    }
   },
   "rows": [
    {
+    "ticker": "VCEL",
+    "group": "russell2000",
+    "currency": "USD",
+    "close": 63.04,
+    "support_low": 63.0,
+    "support_high": 63.0,
+    "strike_max": 62.37,
+    "candle_low": 39.44,
+    "distance_pct": 0.1,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
     "ticker": "BNL",
     "group": "russell2000",
-    "close": 18.13,
+    "currency": "USD",
+    "close": 18.14,
     "support_low": 18.1,
     "support_high": 18.1,
     "strike_max": 17.92,
@@ -690,132 +719,221 @@
     "q_period": "2026-Q3",
     "qr_status": "none",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
-    "ticker": "NWN",
-    "group": "russell2000",
-    "close": 48.02,
-    "support_low": 47.57,
-    "support_high": 47.65,
-    "strike_max": 47.09,
-    "candle_low": 49.8,
-    "distance_pct": 0.8,
+    "ticker": "NOBL",
+    "group": "sector_etf",
+    "currency": "USD",
+    "close": 58.29,
+    "support_low": 57.65,
+    "support_high": 58.07,
+    "strike_max": 57.08,
+    "candle_low": 58.64,
+    "distance_pct": 0.4,
     "q_status": "none",
     "q_period": "2026-Q3",
-    "qr_status": "none",
+    "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
-    "ticker": "PATK",
-    "group": "russell2000",
-    "close": 77.3,
-    "support_low": 75.27,
-    "support_high": 76.45,
-    "strike_max": 74.52,
-    "candle_low": 77.21,
-    "distance_pct": 1.1,
-    "q_status": "red",
-    "q_period": "2026-Q3",
-    "qr_status": "none",
-    "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
-   },
-   {
-    "ticker": "PRVA",
-    "group": "russell2000",
-    "close": 27.22,
-    "support_low": 26.04,
-    "support_high": 26.51,
-    "strike_max": 25.78,
-    "candle_low": 20.74,
-    "distance_pct": 2.6,
+    "ticker": "CMF",
+    "group": "sector_etf",
+    "currency": "USD",
+    "close": 54.91,
+    "support_low": 53.61,
+    "support_high": 54.64,
+    "strike_max": 53.07,
+    "candle_low": 55.25,
+    "distance_pct": 0.5,
     "q_status": "red",
     "q_period": "2026-Q3",
     "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
-    "ticker": "MZTI",
+    "ticker": "FWONK",
     "group": "selected",
-    "close": 108.79,
-    "support_low": 103.8,
-    "support_high": 105.54,
-    "strike_max": 102.76,
-    "candle_low": 97.11,
-    "distance_pct": 3.0,
+    "currency": "USD",
+    "close": 109.87,
+    "support_low": 109.36,
+    "support_high": 109.36,
+    "strike_max": 108.27,
+    "candle_low": 91.55,
+    "distance_pct": 0.5,
     "q_status": "none",
     "q_period": "2026-Q3",
-    "qr_status": "none",
+    "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
-    "ticker": "NPK",
+    "ticker": "PRVA",
     "group": "russell2000",
-    "close": 154.62,
-    "support_low": 148.97,
-    "support_high": 149.86,
-    "strike_max": 147.48,
-    "candle_low": 134.93,
-    "distance_pct": 3.1,
+    "currency": "USD",
+    "close": 26.65,
+    "support_low": 26.04,
+    "support_high": 26.51,
+    "strike_max": 25.78,
+    "candle_low": 20.74,
+    "distance_pct": 0.5,
+    "q_status": "red",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "SPHD",
+    "group": "sector_etf",
+    "currency": "USD",
+    "close": 50.52,
+    "support_low": 49.84,
+    "support_high": 50.0,
+    "strike_max": 49.34,
+    "candle_low": 50.97,
+    "distance_pct": 1.0,
     "q_status": "none",
     "q_period": "2026-Q3",
-    "qr_status": "none",
+    "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
-    "ticker": "TRMK",
+    "ticker": "FA",
     "group": "russell2000",
-    "close": 37.59,
-    "support_low": 35.72,
-    "support_high": 36.41,
-    "strike_max": 35.36,
-    "candle_low": 43.5,
-    "distance_pct": 3.1,
-    "q_status": "none",
-    "q_period": "2026-Q3",
-    "qr_status": "red",
-    "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
-   },
-   {
-    "ticker": "AHCO",
-    "group": "russell2000",
-    "close": 7.34,
-    "support_low": 7.11,
-    "support_high": 7.11,
-    "strike_max": 7.03,
-    "candle_low": 5.65,
-    "distance_pct": 3.2,
+    "currency": "USD",
+    "close": 21.07,
+    "support_low": 20.79,
+    "support_high": 20.81,
+    "strike_max": 20.58,
+    "candle_low": 20.81,
+    "distance_pct": 1.2,
     "q_status": "red",
     "q_period": "2026-Q3",
     "qr_status": "none",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
-    "ticker": "FOXF",
+    "ticker": "0L8A.L",
+    "group": "selected",
+    "currency": "GBp",
+    "close": 92.02,
+    "support_low": 89.42,
+    "support_high": 90.84,
+    "strike_max": 88.53,
+    "candle_low": 90.45,
+    "distance_pct": 1.3,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "none",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "UPBD",
     "group": "russell2000",
-    "close": 15.99,
-    "support_low": 15.25,
-    "support_high": 15.47,
-    "strike_max": 15.1,
-    "candle_low": 16.0,
-    "distance_pct": 3.2,
+    "currency": "USD",
+    "close": 31.19,
+    "support_low": 30.32,
+    "support_high": 30.62,
+    "strike_max": 30.02,
+    "candle_low": 20.7,
+    "distance_pct": 1.8,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "PATK",
+    "group": "russell2000",
+    "currency": "USD",
+    "close": 77.97,
+    "support_low": 75.27,
+    "support_high": 76.45,
+    "strike_max": 74.52,
+    "candle_low": 77.21,
+    "distance_pct": 1.9,
+    "q_status": "red",
+    "q_period": "2026-Q3",
+    "qr_status": "none",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "KXI",
+    "group": "sector_etf",
+    "currency": "USD",
+    "close": 69.88,
+    "support_low": 67.45,
+    "support_high": 68.45,
+    "strike_max": 66.78,
+    "candle_low": 71.45,
+    "distance_pct": 2.0,
+    "q_status": "red",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "IHI",
+    "group": "sector_etf",
+    "currency": "USD",
+    "close": 56.05,
+    "support_low": 53.72,
+    "support_high": 54.64,
+    "strike_max": 53.18,
+    "candle_low": 55.23,
+    "distance_pct": 2.5,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "none",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "NPK",
+    "group": "russell2000",
+    "currency": "USD",
+    "close": 154.24,
+    "support_low": 148.97,
+    "support_high": 149.86,
+    "strike_max": 147.48,
+    "candle_low": 134.93,
+    "distance_pct": 2.8,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "none",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "TRMK",
+    "group": "russell2000",
+    "currency": "USD",
+    "close": 37.46,
+    "support_low": 35.72,
+    "support_high": 36.41,
+    "strike_max": 35.36,
+    "candle_low": 43.5,
+    "distance_pct": 2.8,
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "red",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
     "ticker": "BANF",
     "group": "russell2000",
-    "close": 100.36,
+    "currency": "USD",
+    "close": 100.29,
     "support_low": 97.02,
     "support_high": 97.02,
     "strike_max": 96.05,
@@ -823,104 +941,111 @@
     "distance_pct": 3.3,
     "q_status": "none",
     "q_period": "2026-Q3",
-    "qr_status": "none",
+    "qr_status": "red",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "FOXF",
+    "group": "russell2000",
+    "currency": "USD",
+    "close": 16.04,
+    "support_low": 15.25,
+    "support_high": 15.47,
+    "strike_max": 15.1,
+    "candle_low": 16.0,
+    "distance_pct": 3.5,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "red",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
    },
    {
     "ticker": "MATW",
     "group": "russell2000",
-    "close": 19.36,
+    "currency": "USD",
+    "close": 19.35,
     "support_low": 18.26,
     "support_high": 18.61,
     "strike_max": 18.08,
     "candle_low": 18.26,
-    "distance_pct": 3.9,
+    "distance_pct": 3.8,
     "q_status": "red",
     "q_period": "2026-Q3",
     "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
-    "ticker": "PRG",
-    "group": "russell2000",
-    "close": 43.57,
-    "support_low": 41.0,
-    "support_high": 41.71,
-    "strike_max": 40.59,
-    "candle_low": 35.4,
-    "distance_pct": 4.3,
-    "q_status": "none",
-    "q_period": "2026-Q3",
-    "qr_status": "green",
-    "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
-   },
-   {
-    "ticker": "FA",
-    "group": "russell2000",
-    "close": 19.97,
-    "support_low": 19.01,
-    "support_high": 19.05,
-    "strike_max": 18.82,
-    "candle_low": 20.81,
-    "distance_pct": 4.6,
+    "ticker": "QXO",
+    "group": "selected",
+    "currency": "USD",
+    "close": 11.03,
+    "support_low": 10.61,
+    "support_high": 10.61,
+    "strike_max": 10.5,
+    "candle_low": 10.29,
+    "distance_pct": 3.8,
     "q_status": "red",
     "q_period": "2026-Q3",
     "qr_status": "none",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
-    "ticker": "WSC",
-    "group": "russell2000",
-    "close": 17.36,
-    "support_low": 16.52,
-    "support_high": 16.52,
-    "strike_max": 16.35,
-    "candle_low": 15.99,
+    "ticker": "VCR",
+    "group": "sector_etf",
+    "currency": "USD",
+    "close": 388.22,
+    "support_low": 366.03,
+    "support_high": 372.25,
+    "strike_max": 362.37,
+    "candle_low": 372.25,
+    "distance_pct": 4.1,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "MZTI",
+    "group": "selected",
+    "currency": "USD",
+    "close": 110.91,
+    "support_low": 103.8,
+    "support_high": 105.54,
+    "strike_max": 102.76,
+    "candle_low": 97.11,
     "distance_pct": 4.8,
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "none",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
-    "ticker": "ATEN",
+    "ticker": "WSC",
     "group": "russell2000",
-    "close": 40.51,
-    "support_low": 38.49,
-    "support_high": 38.49,
-    "strike_max": 38.11,
-    "candle_low": 22.16,
-    "distance_pct": 5.0,
-    "q_status": "red",
-    "q_period": "2026-Q3",
-    "qr_status": "none",
-    "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
-   },
-   {
-    "ticker": "SPNT",
-    "group": "russell2000",
-    "close": 24.44,
-    "support_low": 22.89,
-    "support_high": 23.2,
-    "strike_max": 22.66,
-    "candle_low": 25.17,
-    "distance_pct": 5.1,
+    "currency": "USD",
+    "close": 17.5,
+    "support_low": 16.52,
+    "support_high": 16.52,
+    "strike_max": 16.35,
+    "candle_low": 15.99,
+    "distance_pct": 5.6,
     "q_status": "none",
     "q_period": "2026-Q3",
-    "qr_status": "none",
+    "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
     "ticker": "AWI",
     "group": "russell2000",
-    "close": 176.81,
+    "currency": "USD",
+    "close": 176.86,
     "support_low": 164.4,
     "support_high": 166.75,
     "strike_max": 162.76,
@@ -930,212 +1055,337 @@
     "q_period": "2026-Q3",
     "qr_status": "none",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "AHCO",
+    "group": "russell2000",
+    "currency": "USD",
+    "close": 7.55,
+    "support_low": 7.11,
+    "support_high": 7.11,
+    "strike_max": 7.03,
+    "candle_low": 5.65,
+    "distance_pct": 5.9,
+    "q_status": "red",
+    "q_period": "2026-Q3",
+    "qr_status": "none",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "VOX",
+    "group": "sector_etf",
+    "currency": "USD",
+    "close": 192.19,
+    "support_low": 178.01,
+    "support_high": 180.12,
+    "strike_max": 176.23,
+    "candle_low": 167.76,
+    "distance_pct": 6.3,
+    "q_status": "green",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "SPNT",
+    "group": "russell2000",
+    "currency": "USD",
+    "close": 24.89,
+    "support_low": 22.89,
+    "support_high": 23.2,
+    "strike_max": 22.66,
+    "candle_low": 25.17,
+    "distance_pct": 6.8,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
    },
    {
     "ticker": "AOSL",
     "group": "russell2000",
-    "close": 27.62,
+    "currency": "USD",
+    "close": 27.96,
     "support_low": 25.63,
     "support_high": 25.97,
     "strike_max": 25.37,
     "candle_low": 17.7,
-    "distance_pct": 6.0,
+    "distance_pct": 7.1,
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "none",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
-   },
-   {
-    "ticker": "ENOV",
-    "group": "russell2000",
-    "close": 27.61,
-    "support_low": 25.38,
-    "support_high": 25.85,
-    "strike_max": 25.13,
-    "candle_low": 20.34,
-    "distance_pct": 6.4,
-    "q_status": "red",
-    "q_period": "2026-Q3",
-    "qr_status": "none",
-    "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
-   },
-   {
-    "ticker": "VYX",
-    "group": "russell2000",
-    "close": 8.21,
-    "support_low": 7.55,
-    "support_high": 7.67,
-    "strike_max": 7.47,
-    "candle_low": 8.55,
-    "distance_pct": 6.6,
-    "q_status": "none",
-    "q_period": "2026-Q3",
-    "qr_status": "none",
-    "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
     "ticker": "CWK",
     "group": "russell2000",
-    "close": 13.26,
+    "currency": "USD",
+    "close": 13.22,
     "support_low": 12.16,
     "support_high": 12.23,
     "strike_max": 12.04,
     "candle_low": 12.52,
-    "distance_pct": 7.8,
+    "distance_pct": 7.5,
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
-    "ticker": "DLX",
-    "group": "russell2000",
-    "close": 20.55,
-    "support_low": 18.48,
-    "support_high": 18.83,
-    "strike_max": 18.3,
-    "candle_low": 21.98,
-    "distance_pct": 8.4,
+    "ticker": "ZS",
+    "group": "selected",
+    "currency": "USD",
+    "close": 284.45,
+    "support_low": 259.61,
+    "support_high": 260.4,
+    "strike_max": 257.01,
+    "candle_low": 180.47,
+    "distance_pct": 8.5,
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "none",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
-    "ticker": "UPBD",
+    "ticker": "ENOV",
     "group": "russell2000",
-    "close": 33.72,
-    "support_low": 30.32,
-    "support_high": 30.62,
-    "strike_max": 30.02,
-    "candle_low": 20.7,
-    "distance_pct": 9.2,
-    "q_status": "none",
-    "q_period": "2026-Q3",
-    "qr_status": "green",
-    "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
-   },
-   {
-    "ticker": "WULF",
-    "group": "selected",
-    "close": 10.31,
-    "support_low": 9.3,
-    "support_high": 9.3,
-    "strike_max": 9.21,
-    "candle_low": 9.05,
-    "distance_pct": 9.8,
-    "q_status": "none",
-    "q_period": "2026-Q3",
-    "qr_status": "red",
-    "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
-   },
-   {
-    "ticker": "WD",
-    "group": "russell2000",
-    "close": 46.93,
-    "support_low": 41.38,
-    "support_high": 42.12,
-    "strike_max": 40.97,
-    "candle_low": 34.6,
-    "distance_pct": 10.2,
+    "currency": "USD",
+    "close": 28.4,
+    "support_low": 25.38,
+    "support_high": 25.85,
+    "strike_max": 25.13,
+    "candle_low": 20.34,
+    "distance_pct": 9.0,
     "q_status": "red",
     "q_period": "2026-Q3",
+    "qr_status": "none",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "PRG",
+    "group": "russell2000",
+    "currency": "USD",
+    "close": 45.88,
+    "support_low": 41.0,
+    "support_high": 41.71,
+    "strike_max": 40.59,
+    "candle_low": 35.4,
+    "distance_pct": 9.1,
+    "q_status": "none",
+    "q_period": "2026-Q3",
     "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "VYX",
+    "group": "russell2000",
+    "currency": "USD",
+    "close": 8.42,
+    "support_low": 7.55,
+    "support_high": 7.62,
+    "strike_max": 7.47,
+    "candle_low": 8.55,
+    "distance_pct": 9.5,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "none",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
    },
    {
     "ticker": "ADT",
     "group": "russell2000",
-    "close": 9.96,
+    "currency": "USD",
+    "close": 9.94,
     "support_low": 8.94,
     "support_high": 8.94,
     "strike_max": 8.85,
     "candle_low": 9.83,
+    "distance_pct": 10.1,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "DLX",
+    "group": "russell2000",
+    "currency": "USD",
+    "close": 20.99,
+    "support_low": 18.48,
+    "support_high": 18.83,
+    "strike_max": 18.3,
+    "candle_low": 21.98,
+    "distance_pct": 10.3,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "none",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "SFQ.DE",
+    "group": "selected",
+    "currency": "EUR",
+    "close": 25.65,
+    "support_low": 22.65,
+    "support_high": 23.0,
+    "strike_max": 22.42,
+    "candle_low": 20.5,
     "distance_pct": 10.3,
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
-    "ticker": "VCEL",
+    "ticker": "WD",
     "group": "russell2000",
-    "close": 61.73,
-    "support_low": 54.09,
-    "support_high": 54.17,
-    "strike_max": 53.55,
-    "candle_low": 39.44,
-    "distance_pct": 12.2,
-    "q_status": "none",
-    "q_period": "2026-Q3",
-    "qr_status": "green",
-    "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
-   },
-   {
-    "ticker": "HAYW",
-    "group": "russell2000",
-    "close": 14.99,
-    "support_low": 12.92,
-    "support_high": 13.11,
-    "strike_max": 12.79,
-    "candle_low": 15.73,
-    "distance_pct": 12.6,
+    "currency": "USD",
+    "close": 47.52,
+    "support_low": 41.38,
+    "support_high": 42.12,
+    "strike_max": 40.97,
+    "candle_low": 34.6,
+    "distance_pct": 11.4,
     "q_status": "red",
     "q_period": "2026-Q3",
     "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "ADN1.DE",
+    "group": "selected",
+    "currency": "EUR",
+    "close": 91.9,
+    "support_low": 80.6,
+    "support_high": 80.9,
+    "strike_max": 79.79,
+    "candle_low": 68.4,
+    "distance_pct": 12.0,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
    },
    {
     "ticker": "CURB",
     "group": "russell2000",
-    "close": 29.8,
+    "currency": "USD",
+    "close": 29.4,
     "support_low": 25.69,
     "support_high": 25.72,
     "strike_max": 25.43,
     "candle_low": 28.33,
-    "distance_pct": 13.7,
+    "distance_pct": 12.5,
     "q_status": "red",
     "q_period": "2026-Q3",
     "qr_status": "none",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
    },
    {
-    "ticker": "RXO",
-    "group": "russell2000",
-    "close": 29.67,
-    "support_low": 24.66,
-    "support_high": 24.66,
-    "strike_max": 24.42,
-    "candle_low": 27.48,
-    "distance_pct": 16.9,
+    "ticker": "MUM.DE",
+    "group": "selected",
+    "currency": "EUR",
+    "close": 37.85,
+    "support_low": 32.5,
+    "support_high": 33.1,
+    "strike_max": 32.18,
+    "candle_low": 31.8,
+    "distance_pct": 12.5,
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-17"
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "ATEN",
+    "group": "russell2000",
+    "currency": "USD",
+    "close": 44.19,
+    "support_low": 38.49,
+    "support_high": 38.49,
+    "strike_max": 38.11,
+    "candle_low": 22.16,
+    "distance_pct": 12.9,
+    "q_status": "red",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "HAYW",
+    "group": "russell2000",
+    "currency": "USD",
+    "close": 15.12,
+    "support_low": 12.92,
+    "support_high": 13.11,
+    "strike_max": 12.79,
+    "candle_low": 15.73,
+    "distance_pct": 13.3,
+    "q_status": "red",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "RXO",
+    "group": "russell2000",
+    "currency": "USD",
+    "close": 29.4,
+    "support_low": 24.66,
+    "support_high": 24.66,
+    "strike_max": 24.42,
+    "candle_low": 27.48,
+    "distance_pct": 16.1,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
+   },
+   {
+    "ticker": "WULF",
+    "group": "selected",
+    "currency": "USD",
+    "close": 11.24,
+    "support_low": 9.3,
+    "support_high": 9.3,
+    "strike_max": 9.21,
+    "candle_low": 9.05,
+    "distance_pct": 17.3,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "red",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-18"
    }
   ],
   "marked": [
    {
-    "ticker": "ABG",
+    "ticker": "BOOT",
     "m_status": "none",
     "q_status": "none"
    },
    {
-    "ticker": "BOOT",
+    "ticker": "ABG",
     "m_status": "none",
     "q_status": "none"
    },
@@ -1148,6 +1398,457 @@
     "ticker": "CSR",
     "m_status": "none",
     "q_status": "red"
+   }
+  ],
+  "entries": 1942,
+  "missing": [
+   {
+    "entry": "BITCOIN",
+    "group": "etf",
+    "reason": "Krypto/Devisen – nicht geprüft"
+   },
+   {
+    "entry": "SOLANA",
+    "group": "etf",
+    "reason": "Krypto/Devisen – nicht geprüft"
+   },
+   {
+    "entry": "ETHERIUM",
+    "group": "etf",
+    "reason": "Krypto/Devisen – nicht geprüft"
+   },
+   {
+    "entry": "EURUSD",
+    "group": "etf",
+    "reason": "Krypto/Devisen – nicht geprüft"
+   },
+   {
+    "entry": "USDJPY",
+    "group": "etf",
+    "reason": "Krypto/Devisen – nicht geprüft"
+   },
+   {
+    "entry": "GBPUSD",
+    "group": "etf",
+    "reason": "Krypto/Devisen – nicht geprüft"
+   },
+   {
+    "entry": "AUDUSD",
+    "group": "etf",
+    "reason": "Krypto/Devisen – nicht geprüft"
+   },
+   {
+    "entry": "NZDUSD",
+    "group": "etf",
+    "reason": "Krypto/Devisen – nicht geprüft"
+   },
+   {
+    "entry": "USDCAD",
+    "group": "etf",
+    "reason": "Krypto/Devisen – nicht geprüft"
+   },
+   {
+    "entry": "EURCHF",
+    "group": "etf",
+    "reason": "Krypto/Devisen – nicht geprüft"
+   },
+   {
+    "entry": "BWX Technologies $BWXT",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Cameco $CCJ",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Centrus Energy $LEU",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "CMS Energy $CMS",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Coppernico $COPR",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Crusoe",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "DTE Energy $DTE",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Duke Energy $DUK",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Eaton $ETN",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "EMCOR $EME",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "FirstEnergy $FE",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "FuelCell Energy $FCEL",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "GE Vernova $GEV",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Hubbell $HUBB",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Intuitive Surgical $ISRG",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "MasTec $MTZ",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "NextEra Energy $NEE",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "NRG Energy $NRG",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Nscale",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "NuScale $SMR",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Ouster $OUST",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Powell Industries $POWL",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Quanta Services $PWR",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Rockwell $ROK",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Symbiotic $SYM",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Talen Energy $TLN",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Vistra $VST",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Vistra Energy $VIST",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "Wesco $WCC",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "X-Energy $XE",
+    "group": "selected",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "COMERICA INCORPORATED",
+    "group": "sp500",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "EQUITY RESIDENTIAL",
+    "group": "sp500",
+    "reason": "nur Auslandsnotierung gefunden (EQR.HA) – evtl. übernommen/delistet, Kürzel prüfen"
+   },
+   {
+    "entry": "MARATHON OIL CORPORATION",
+    "group": "sp500",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "KENVUE INC.",
+    "group": "sp500",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "COTERRA ENERGY INC.",
+    "group": "sp500",
+    "reason": "kein Börsenkürzel gefunden (Name prüfen oder Kürzel eintragen)"
+   },
+   {
+    "entry": "SP500",
+    "group": "etf",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "DXY",
+    "group": "etf",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "S5FI",
+    "group": "etf",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "ADIG",
+    "group": "russell2000",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "CWEN.A",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "HLX",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "HZO",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "INDV",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "IRDM",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "ITGR",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "LEG",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "LXP",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "MBGL",
+    "group": "russell2000",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "MFP",
+    "group": "russell2000",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "MSGS",
+    "group": "russell2000",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "OGN",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "PCRX",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "QRVO",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "RAL",
+    "group": "russell2000",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "RAMP",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "VGNT",
+    "group": "russell2000",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "VSNT",
+    "group": "russell2000",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "Anthropic",
+    "ticker": "ANT",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "BTQ",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "Cerebras",
+    "ticker": "CBRS",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "Circle Internet Group",
+    "ticker": "CRCL",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "FRMI",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "Firefly Aerospace",
+    "ticker": "FLY",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "GLXY",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "HydroGraph",
+    "ticker": "HG.CN",
+    "group": "selected",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "JPMorgan",
+    "ticker": "JUSE",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "Minimax",
+    "ticker": "0100.HK",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "Oklo $OKLO",
+    "ticker": "OKLO03.BK",
+    "group": "selected",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "ONDO",
+    "group": "selected",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "Qumulus",
+    "ticker": "QMLS",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "RDU",
+    "group": "selected",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "SK Hynix",
+    "ticker": "SKHY",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "SOLV Energy",
+    "ticker": "MWH",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "SpaceX",
+    "ticker": "SPCX",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "TKMS",
+    "ticker": "TKMS.DE",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "WYFI",
+    "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "Z.AI",
+    "group": "selected",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
    }
   ]
  },
