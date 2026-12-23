@@ -1,7 +1,7 @@
 {
  "version": "1.0",
- "generated_at": "2026-12-22T16:15:55.585536+00:00",
- "trading_day": "2026-12-21",
+ "generated_at": "2026-12-23T16:19:49.705631+00:00",
+ "trading_day": "2026-12-22",
  "run_ok": false,
  "rules": {
   "dte_min": 30,
@@ -14,7 +14,7 @@
  "upvolume": {
   "month": "2026-11",
   "total": 38,
-  "excluded": 25,
+  "excluded": 27,
   "setup": 1,
   "rows": [
    {
@@ -50,42 +50,6 @@
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "none",
-    "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-21"
-   },
-   {
-    "ticker": "SO",
-    "asset": "stock",
-    "currency": "USD",
-    "close": 92.14,
-    "support_low": 89.02,
-    "support_high": 90.4,
-    "strike_max": 88.13,
-    "gerold_strike": 90.4,
-    "distance_pct": 1.92,
-    "status": "wait_trend",
-    "signal_source": "growleads",
-    "q_status": "none",
-    "q_period": "2026-Q3",
-    "qr_status": "green",
-    "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-21"
-   },
-   {
-    "ticker": "MLM",
-    "asset": "stock",
-    "currency": "USD",
-    "close": 547.21,
-    "support_low": 490.05,
-    "support_high": 495.11,
-    "strike_max": 485.15,
-    "gerold_strike": 495.11,
-    "distance_pct": 10.52,
-    "status": "wait_trend",
-    "signal_source": "computed",
-    "q_status": "red",
-    "q_period": "2026-Q3",
-    "qr_status": "green",
     "qr_period": "2026-Q4",
     "qr_observed": "2026-12-21"
    },
@@ -263,6 +227,19 @@
     ]
    },
    {
+    "ticker": "DUK",
+    "asset": "stock",
+    "currency": "USD",
+    "close": 125.64,
+    "strike_max": 124.02,
+    "gerold_strike": 126.27,
+    "distance_pct": 0.3,
+    "signal_source": "computed",
+    "reasons": [
+     "rich_premium"
+    ]
+   },
+   {
     "ticker": "MKC",
     "asset": "stock",
     "currency": "USD",
@@ -272,7 +249,8 @@
     "distance_pct": 0.35,
     "signal_source": "computed",
     "reasons": [
-     "uptrend_18m"
+     "uptrend_18m",
+     "earnings_beats"
     ]
    },
    {
@@ -315,6 +293,19 @@
     ]
    },
    {
+    "ticker": "FOXA",
+    "asset": "stock",
+    "currency": "USD",
+    "close": 71.76,
+    "strike_max": 69.77,
+    "gerold_strike": 62.1,
+    "distance_pct": 1.14,
+    "signal_source": "computed",
+    "reasons": [
+     "rich_premium"
+    ]
+   },
+   {
     "ticker": "TYL",
     "asset": "stock",
     "currency": "USD",
@@ -325,6 +316,33 @@
     "signal_source": "computed",
     "reasons": [
      "uptrend_18m",
+     "earnings_beats"
+    ]
+   },
+   {
+    "ticker": "SO",
+    "asset": "stock",
+    "currency": "USD",
+    "close": 92.14,
+    "strike_max": 88.13,
+    "gerold_strike": 90.4,
+    "distance_pct": 1.92,
+    "signal_source": "growleads",
+    "reasons": [
+     "uptrend_18m",
+     "earnings_beats"
+    ]
+   },
+   {
+    "ticker": "KIM",
+    "asset": "stock",
+    "currency": "USD",
+    "close": 24.46,
+    "strike_max": 23.41,
+    "gerold_strike": 24.52,
+    "distance_pct": 2.26,
+    "signal_source": "computed",
+    "reasons": [
      "earnings_beats"
     ]
    },
@@ -426,6 +444,20 @@
     ]
    },
    {
+    "ticker": "MLM",
+    "asset": "stock",
+    "currency": "USD",
+    "close": 547.21,
+    "strike_max": 485.15,
+    "gerold_strike": 495.11,
+    "distance_pct": 10.52,
+    "signal_source": "computed",
+    "reasons": [
+     "uptrend_18m",
+     "earnings_beats"
+    ]
+   },
+   {
     "ticker": "TTWO",
     "asset": "stock",
     "currency": "USD",
@@ -452,6 +484,7 @@
     "reasons": [
      "daily_run_up",
      "uptrend_18m",
+     "earnings_beats",
      "support_zone"
     ]
    },
@@ -466,6 +499,7 @@
     "signal_source": "computed",
     "reasons": [
      "uptrend_18m",
+     "earnings_beats",
      "support_zone"
     ]
    }
@@ -635,32 +669,32 @@
     "none": 3,
     "unavailable": 3
    },
-   "russell2000": {
-    "total": 600,
-    "green": 38,
-    "red": 89,
-    "none": 453,
-    "unavailable": 20
-   },
-   "sector_etf": {
-    "total": 245,
-    "green": 8,
-    "red": 73,
-    "none": 164,
-    "unavailable": 0
-   },
    "selected": {
-    "total": 175,
+    "total": 213,
     "green": 12,
-    "red": 29,
-    "none": 113,
+    "red": 40,
+    "none": 140,
     "unavailable": 21
    },
    "sp500": {
-    "total": 18,
+    "total": 32,
     "green": 0,
-    "red": 3,
-    "none": 15,
+    "red": 4,
+    "none": 28,
+    "unavailable": 0
+   },
+   "russell2000": {
+    "total": 550,
+    "green": 38,
+    "red": 79,
+    "none": 413,
+    "unavailable": 20
+   },
+   "sector_etf": {
+    "total": 243,
+    "green": 8,
+    "red": 71,
+    "none": 164,
     "unavailable": 0
    }
   },
@@ -762,22 +796,6 @@
     "qr_observed": "2026-12-21"
    },
    {
-    "ticker": "ADN1.DE",
-    "group": "selected",
-    "currency": "EUR",
-    "close": 94.2,
-    "support_low": 92.2,
-    "support_high": 93.0,
-    "strike_max": 91.28,
-    "candle_low": 68.4,
-    "distance_pct": 1.3,
-    "q_status": "none",
-    "q_period": "2026-Q3",
-    "qr_status": "green",
-    "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-21"
-   },
-   {
     "ticker": "LINC",
     "group": "selected",
     "currency": "USD",
@@ -788,22 +806,6 @@
     "candle_low": 17.11,
     "distance_pct": 1.3,
     "q_status": "red",
-    "q_period": "2026-Q3",
-    "qr_status": "none",
-    "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-21"
-   },
-   {
-    "ticker": "0L8A.L",
-    "group": "selected",
-    "currency": "GBp",
-    "close": 92.13,
-    "support_low": 89.42,
-    "support_high": 90.84,
-    "strike_max": 88.53,
-    "candle_low": 90.45,
-    "distance_pct": 1.4,
-    "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "none",
     "qr_period": "2026-Q4",
@@ -840,6 +842,22 @@
     "qr_status": "green",
     "qr_period": "2026-Q4",
     "qr_observed": "2026-12-21"
+   },
+   {
+    "ticker": "0L8A.L",
+    "group": "selected",
+    "currency": "GBp",
+    "close": 92.48,
+    "support_low": 89.42,
+    "support_high": 90.84,
+    "strike_max": 88.53,
+    "candle_low": 90.45,
+    "distance_pct": 1.8,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "none",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-22"
    },
    {
     "ticker": "BANF",
@@ -920,6 +938,22 @@
     "qr_status": "red",
     "qr_period": "2026-Q4",
     "qr_observed": "2026-12-21"
+   },
+   {
+    "ticker": "ADN1.DE",
+    "group": "selected",
+    "currency": "EUR",
+    "close": 95.6,
+    "support_low": 92.2,
+    "support_high": 93.0,
+    "strike_max": 91.28,
+    "candle_low": 68.4,
+    "distance_pct": 2.7,
+    "q_status": "none",
+    "q_period": "2026-Q3",
+    "qr_status": "green",
+    "qr_period": "2026-Q4",
+    "qr_observed": "2026-12-22"
    },
    {
     "ticker": "AOSL",
@@ -1245,33 +1279,33 @@
     "ticker": "MUM.DE",
     "group": "selected",
     "currency": "EUR",
-    "close": 37.35,
+    "close": 37.25,
     "support_low": 32.5,
     "support_high": 33.1,
     "strike_max": 32.18,
     "candle_low": 31.8,
-    "distance_pct": 11.4,
+    "distance_pct": 11.1,
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-21"
+    "qr_observed": "2026-12-22"
    },
    {
     "ticker": "SFQ.DE",
     "group": "selected",
     "currency": "EUR",
-    "close": 25.95,
+    "close": 26.0,
     "support_low": 22.65,
     "support_high": 23.0,
     "strike_max": 22.42,
     "candle_low": 20.5,
-    "distance_pct": 11.4,
+    "distance_pct": 11.5,
     "q_status": "none",
     "q_period": "2026-Q3",
     "qr_status": "green",
     "qr_period": "2026-Q4",
-    "qr_observed": "2026-12-21"
+    "qr_observed": "2026-12-22"
    },
    {
     "ticker": "VCEL",
@@ -1635,106 +1669,6 @@
     "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
    },
    {
-    "entry": "ADIG",
-    "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
-   },
-   {
-    "entry": "CWEN.A",
-    "group": "russell2000",
-    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
-   },
-   {
-    "entry": "HLX",
-    "group": "russell2000",
-    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
-   },
-   {
-    "entry": "HZO",
-    "group": "russell2000",
-    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
-   },
-   {
-    "entry": "INDV",
-    "group": "russell2000",
-    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
-   },
-   {
-    "entry": "IRDM",
-    "group": "russell2000",
-    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
-   },
-   {
-    "entry": "ITGR",
-    "group": "russell2000",
-    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
-   },
-   {
-    "entry": "LEG",
-    "group": "russell2000",
-    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
-   },
-   {
-    "entry": "LXP",
-    "group": "russell2000",
-    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
-   },
-   {
-    "entry": "MBGL",
-    "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
-   },
-   {
-    "entry": "MFP",
-    "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
-   },
-   {
-    "entry": "MKTX",
-    "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
-   },
-   {
-    "entry": "MSGS",
-    "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
-   },
-   {
-    "entry": "OGN",
-    "group": "russell2000",
-    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
-   },
-   {
-    "entry": "PCRX",
-    "group": "russell2000",
-    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
-   },
-   {
-    "entry": "QRVO",
-    "group": "russell2000",
-    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
-   },
-   {
-    "entry": "RAL",
-    "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
-   },
-   {
-    "entry": "RAMP",
-    "group": "russell2000",
-    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
-   },
-   {
-    "entry": "VGNT",
-    "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
-   },
-   {
-    "entry": "VSNT",
-    "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
-   },
-   {
     "entry": "Anthropic",
     "ticker": "ANT",
     "group": "selected",
@@ -1851,6 +1785,106 @@
     "entry": "Agility Robotics",
     "ticker": "AGLT",
     "group": "selected",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "ADIG",
+    "group": "russell2000",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "CWEN.A",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "HLX",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "HZO",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "INDV",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "IRDM",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "ITGR",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "LEG",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "LXP",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "MBGL",
+    "group": "russell2000",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "MFP",
+    "group": "russell2000",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "MKTX",
+    "group": "russell2000",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "MSGS",
+    "group": "russell2000",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "OGN",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "PCRX",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "QRVO",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "RAL",
+    "group": "russell2000",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "RAMP",
+    "group": "russell2000",
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
+   },
+   {
+    "entry": "VGNT",
+    "group": "russell2000",
+    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+   },
+   {
+    "entry": "VSNT",
+    "group": "russell2000",
     "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
    }
   ]
