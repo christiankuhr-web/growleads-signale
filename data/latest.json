@@ -1,6 +1,6 @@
 {
  "version": "1.0",
- "generated_at": "2026-12-25T16:16:59.291987+00:00",
+ "generated_at": "2026-12-28T16:20:49.655889+00:00",
  "trading_day": "2026-12-24",
  "run_ok": false,
  "rules": {
@@ -14,7 +14,7 @@
  "upvolume": {
   "month": "2026-11",
   "total": 38,
-  "excluded": 32,
+  "excluded": 33,
   "setup": 0,
   "rows": [
    {
@@ -316,8 +316,7 @@
     "distance_pct": 2.27,
     "signal_source": "computed",
     "reasons": [
-     "uptrend_18m",
-     "earnings_beats"
+     "uptrend_18m"
     ]
    },
    {
@@ -412,7 +411,6 @@
     "signal_source": "growleads",
     "reasons": [
      "uptrend_18m",
-     "earnings_beats",
      "support_intact"
     ]
    },
@@ -428,20 +426,6 @@
     "reasons": [
      "monthly_strength",
      "earnings_beats"
-    ]
-   },
-   {
-    "ticker": "AKAM",
-    "asset": "stock",
-    "currency": "USD",
-    "close": 118.59,
-    "strike_max": 104.39,
-    "gerold_strike": 77.37,
-    "distance_pct": 10.5,
-    "signal_source": "computed",
-    "reasons": [
-     "spread",
-     "open_interest"
     ]
    },
    {
@@ -483,8 +467,10 @@
     "distance_pct": 16.64,
     "signal_source": "computed",
     "reasons": [
+     "delta",
      "open_interest",
-     "break_even"
+     "break_even",
+     "concentration"
     ]
    },
    {
@@ -672,22 +658,7 @@
    "q_period": "2026-Q3"
   }
  ],
- "ideas": [
-  {
-   "ticker": "BUG",
-   "expiration": "2027-01-15",
-   "dte": 22,
-   "strike": 55.0,
-   "bid": 0.4,
-   "ask": 0.45,
-   "delta_est": -0.134,
-   "close": 61.36,
-   "distance_pct": 10.4,
-   "annual_pct": 11.6,
-   "support_low": 37.55,
-   "support_high": 37.55
-  }
- ],
+ "ideas": [],
  "symbol_list": {
   "month": "2026-11",
   "total": 1045,
@@ -1666,7 +1637,7 @@
    {
     "entry": "EQUITY RESIDENTIAL",
     "group": "sp500",
-    "reason": "nur Auslandsnotierung gefunden (EQR.SG) – evtl. übernommen/delistet, Kürzel prüfen"
+    "reason": "nur Auslandsnotierung gefunden (EQR.DU) – evtl. übernommen/delistet, Kürzel prüfen"
    },
    {
     "entry": "MARATHON OIL CORPORATION",
@@ -1830,37 +1801,37 @@
    {
     "entry": "HLX",
     "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
    },
    {
     "entry": "HZO",
     "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
    },
    {
     "entry": "INDV",
     "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
    },
    {
     "entry": "IRDM",
     "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
    },
    {
     "entry": "ITGR",
     "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
    },
    {
     "entry": "LEG",
     "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
    },
    {
     "entry": "LXP",
     "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
    },
    {
     "entry": "MBGL",
@@ -1885,17 +1856,17 @@
    {
     "entry": "OGN",
     "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
    },
    {
     "entry": "PCRX",
     "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
    },
    {
     "entry": "QRVO",
     "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
    },
    {
     "entry": "RAL",
@@ -1905,7 +1876,7 @@
    {
     "entry": "RAMP",
     "group": "russell2000",
-    "reason": "zu kurze Kurshistorie (junger Wert, Monatskerzen noch nicht prüfbar)"
+    "reason": "keine Kursdaten bei Yahoo (Kürzel prüfen, evtl. übernommen/delistet)"
    },
    {
     "entry": "VGNT",
