@@ -1,0 +1,13 @@
+{
+ "entries": [
+  {
+   "date": "2026-12-31",
+   "month": "2026-12",
+   "file": "archive/2026-12-31.json",
+   "green_etf": 12,
+   "green_stock": 33,
+   "red": 298,
+   "puts": 1
+  }
+ ]
+}
