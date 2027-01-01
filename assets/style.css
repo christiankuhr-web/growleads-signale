@@ -107,3 +107,8 @@ table.grid { width: 100%; border-collapse: collapse; font-size: 14px; }
 .put-no { color: var(--muted); font-size: 13px; }
 .gv { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 999px; background: var(--up-soft); color: var(--up); margin-left: 4px; }
 .warn { color: var(--down); }
+.tag.bad { background: var(--down-soft); color: var(--down); }
+.ev { display: block; white-space: nowrap; margin-bottom: 2px; }
+.ev-done { color: var(--ink) !important; font-weight: 600; }
+.kpis-in { margin-top: 6px; }
+.est { color: var(--warn); }
