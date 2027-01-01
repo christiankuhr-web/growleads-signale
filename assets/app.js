@@ -4,7 +4,19 @@
 
   const T = {
     de: {
-      tab_today: "Heute", tab_scan: "Monats-Scan", tab_rules: "Regeln",
+      tab_today: "Heute", tab_scan: "Monats-Scan", tab_rules: "Regeln", tab_week: "Wochenscan", tab_archive: "Archiv",
+      wk_title: (m) => `Leuchtend grüne Monatskerzen ${m}: Strike-Grenzen & Put-Vorschläge`,
+      wk_note: (r, a) => `Leuchtend = Kurs höher bzw. tiefer als im Vormonat UND Monatsvolumen mindestens ${n(r)}× des Schnitts der ${a} Vormonate. Neue Puts nur auf grüne Werte, ETFs zuerst. Regel-Strike = höchstens 1 % unter der nächsten starken Haltemarke, Gerold = Tief der grünen Monatskerze. In Klammern: Abstand zum Kurs. ⚠ = Haltemarke unter 4 % vom Kurs.`,
+      wk_rule: "Regel-Strike", wk_put: "Put-Vorschlag", wk_overview: "Monatskerzen-Übersicht", wk_candle: "Monatskerze",
+      wk_all_colors: "Grün & Rot", wk_green: "Leuchtend grün", wk_red: "Leuchtend rot", wk_all_groups: "Alle Gruppen",
+      wk_k_etf_g: "ETFs grün", wk_k_stock_g: "Aktien grün", wk_k_red: "rot (keine neuen Puts)", wk_k_puts: "Put-Vorschläge",
+      wk_put_line: (p) => `P ${n(p.strike)} · ${date(p.expiration)} (${p.dte} T) · Geld ${n(p.bid)} / Brief ${n(p.ask)} · Delta ≈ ${n(Math.abs(p.delta_est))} · Prämie ${n(p.premium, 0)} · ${n(p.annual_pct, 1)} % p. a.`,
+      wk_gerold_var: "Gerold-Variante", wk_no_put: "Kein Put: ", wk_not_checked: "Optionskette nicht geprüft",
+      wk_trend: (l) => `Aktien mit grüner Kerze, aber unter dem SuperTrend (10,3) Monat – ausgeschlossen: ${l}`,
+      wk_count: (x, y) => `${x} von ${y} Werten`, wk_back: "Zum aktuellen Stand", wk_archive: (d) => `Archiv: Wochenscan vom ${d}.`,
+      arch_title: "Archiv der Wochenscans", arch_note: "Frühere Wochenscans zum Nachlesen – Stand jeweils nach US-Börsenschluss.",
+      arch_line: (e) => `${e.green_etf} ETFs grün · ${e.green_stock} Aktien grün · ${e.puts} Put-Vorschläge`, arch_empty: "Noch keine archivierten Wochenscans.",
+      grp: { watchlist: "Watchlist", growleads: "GROWleads", sp500: "S&P 500", russell2000: "Russell 2000", selected: "Auswahl", etf: "ETF", sector_etf: "Sektor-ETF", midcap400: "MidCap 400", option_etf: "Options-ETF" },
       eyebrow: "Monthly Freedom Income · Signale", title: "Strikepreise & Put-Ideen",
       stamp: (d, t) => `Stand ${d} · Schlusskurse vom ${t} (verzögert)`,
       k_green: (m) => `grüne Monatskerzen ${m}`, k_stocks: "Aktien regelkonform", k_etfs: "ETFs regelkonform", k_ideas: "Put-Ideen heute",
@@ -54,7 +66,19 @@
       imprint_h: "Impressum", load_error: "Daten konnten nicht geladen werden.",
     },
     en: {
-      tab_today: "Today", tab_scan: "Monthly scan", tab_rules: "Rules",
+      tab_today: "Today", tab_scan: "Monthly scan", tab_rules: "Rules", tab_week: "Weekly scan", tab_archive: "Archive",
+      wk_title: (m) => `Bright green monthly candles ${m}: strike limits & put proposals`,
+      wk_note: (r, a) => `Bright = price higher or lower than the previous month AND monthly volume at least ${n(r)}× the average of the previous ${a} months. New puts only on green values, ETFs first. Rule strike = at most 1 % below the nearest strong support, Gerold = low of the green monthly candle. In brackets: distance to the price. ⚠ = support less than 4 % below the price.`,
+      wk_rule: "Rule strike", wk_put: "Put proposal", wk_overview: "Monthly candle overview", wk_candle: "Monthly candle",
+      wk_all_colors: "Green & red", wk_green: "Bright green", wk_red: "Bright red", wk_all_groups: "All groups",
+      wk_k_etf_g: "ETFs green", wk_k_stock_g: "stocks green", wk_k_red: "red (no new puts)", wk_k_puts: "put proposals",
+      wk_put_line: (p) => `P ${n(p.strike)} · ${date(p.expiration)} (${p.dte} d) · bid ${n(p.bid)} / ask ${n(p.ask)} · delta ≈ ${n(Math.abs(p.delta_est))} · premium ${n(p.premium, 0)} · ${n(p.annual_pct, 1)} % p.a.`,
+      wk_gerold_var: "Gerold variant", wk_no_put: "No put: ", wk_not_checked: "option chain not checked",
+      wk_trend: (l) => `Stocks with a green candle but below the monthly SuperTrend (10,3) – excluded: ${l}`,
+      wk_count: (x, y) => `${x} of ${y} values`, wk_back: "Back to the latest scan", wk_archive: (d) => `Archive: weekly scan of ${d}.`,
+      arch_title: "Archive of weekly scans", arch_note: "Earlier weekly scans – each as of the US market close.",
+      arch_line: (e) => `${e.green_etf} ETFs green · ${e.green_stock} stocks green · ${e.puts} put proposals`, arch_empty: "No archived weekly scans yet.",
+      grp: { watchlist: "Watchlist", growleads: "GROWleads", sp500: "S&P 500", russell2000: "Russell 2000", selected: "Selection", etf: "ETF", sector_etf: "Sector ETF", midcap400: "MidCap 400", option_etf: "Options ETF" },
       eyebrow: "Monthly Freedom Income · Signals", title: "Strike prices & put ideas",
       stamp: (d, t) => `As of ${d} · closing prices of ${t} (delayed)`,
       k_green: (m) => `green monthly candles ${m}`, k_stocks: "stocks within the rules", k_etfs: "ETFs within the rules", k_ideas: "put ideas today",
@@ -185,6 +209,83 @@
     $("levels").innerHTML = lv.map((l) => `<div class="card"><div class="t">${esc(l.ticker)}</div><p>${esc(t.level_line(l))}</p></div>`).join("");
     $("rules").innerHTML = t.rules(data.rules || {}).map((x) => `<li>${esc(x)}</li>`).join("");
     renderSymbols();
+    renderWeek();
+    renderArchive();
+  }
+
+  /* ---------- Wochenscan (week_scan) und Archiv ---------- */
+  let weekData = null, archiveIndex = null, archiveDate = null;
+  function wk() { return weekData || (data && data.week_scan) || null; }
+  function dist(x) { return x == null ? "" : ` (${n(x, 1)} %)`; }
+  function renderWeek() {
+    const t = T[lang], w = wk();
+    $("wk-archive-banner").hidden = !archiveDate;
+    if (archiveDate) $("wk-archive-text").textContent = t.wk_archive(date(archiveDate));
+    if (!w) { $("wk-title").textContent = t.tab_week; $("wk-green").innerHTML = `<tr><td colspan="5" class="muted">${esc(t.none)}</td></tr>`; return; }
+    const green = w.green || [], red = w.red || [];
+    const puts = green.filter((r) => r.put).length;
+    const kp = [[green.filter((r) => r.asset === "etf").length, t.wk_k_etf_g], [green.filter((r) => r.asset === "stock").length, t.wk_k_stock_g],
+      [red.length, t.wk_k_red], [puts, t.wk_k_puts]];
+    $("wk-kpis").innerHTML = kp.map(([v, l]) => `<div class="kpi"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+    $("wk-title").textContent = t.wk_title(w.month || "");
+    $("wk-note").textContent = t.wk_note(w.ratio_min || 1.25, w.avg_months || 20);
+    $("wk-green").innerHTML = green.length ? green.map((r) => {
+      const cur = r.currency && r.currency !== "USD" ? " " + esc(r.currency) : "";
+      const near = r.strike_dist != null && r.strike_dist < 4 ? ' <span class="warn">⚠</span>' : "";
+      let put = `<span class="put-no">${esc(w.puts_checked ? "" : t.wk_not_checked)}</span>`;
+      if (r.put) put = `<span class="put-ok">${esc(t.wk_put_line(r.put))}</span>${r.put.gerold_variant ? `<span class="gv">${esc(t.wk_gerold_var)}</span>` : ""}`;
+      else if (r.put_reason) put = `<span class="put-no">${esc(t.wk_no_put + r.put_reason)}</span>`;
+      return `<tr><td><b>${esc(r.ticker)}</b>${r.growleads ? ' <span class="star">★</span>' : ""}<span class="sub">${esc((t.grp[r.group] || r.group || "") + " · " + t[r.asset])} · +${n(r.change_pct, 1)} % · ${n(r.volume_ratio, 1)} ×</span></td>
+        <td class="num">${n(r.close)}${cur}</td><td class="num"><span class="strike">${n(r.strike_max)}</span>${esc(dist(r.strike_dist))}${near}</td>
+        <td class="num">${n(r.candle_low)}${esc(dist(r.low_dist))}</td><td>${put}</td></tr>`;
+    }).join("") : `<tr><td colspan="5" class="muted">${esc(t.none)}</td></tr>`;
+    const bt = (w.below_trend || []).map((x) => `${x.ticker} (${n(x.st_line)})`).join(", ");
+    $("wk-trend").textContent = bt ? t.wk_trend(bt) : "";
+    const sel = $("wk-group"), cur = sel.value || "all";
+    const groups = [...new Set([...green, ...red].map((r) => r.group).filter(Boolean))];
+    sel.innerHTML = `<option value="all">${esc(t.wk_all_groups)}</option>` + groups.map((g) => `<option value="${esc(g)}">${esc(t.grp[g] || g)}</option>`).join("");
+    sel.value = groups.includes(cur) ? cur : "all";
+    renderWeekRows();
+  }
+  function renderWeekRows() {
+    const t = T[lang], w = wk();
+    if (!w) return;
+    const all = [...(w.green || []), ...(w.red || [])];
+    const q = $("wk-search").value.trim().toUpperCase(), col = $("wk-color").value, asset = $("wk-asset").value, grp = $("wk-group").value;
+    const list = all.filter((r) => (!q || String(r.ticker).includes(q)) && (col === "all" || r.status === col) && (asset === "all" || r.asset === asset) && (grp === "all" || r.group === grp));
+    list.sort((a, b) => (a.status !== "green") - (b.status !== "green") || (b.volume_ratio || 0) - (a.volume_ratio || 0));
+    $("wk-rows").innerHTML = list.length ? list.slice(0, 400).map((r) => `<tr>
+      <td><b>${esc(r.ticker)}</b>${r.growleads ? ' <span class="star">★</span>' : ""}<span class="sub">${esc((t.grp[r.group] || r.group || "") + " · " + t[r.asset])}</span></td>
+      <td><span class="chip ${r.status === "green" ? "up" : "down"}">${esc(r.status === "green" ? t.wk_green : t.wk_red)}</span></td>
+      <td class="num ${r.status === "green" ? "d-near" : "warn"}">${(r.change_pct || 0) >= 0 ? "+" : ""}${n(r.change_pct, 1)} %</td>
+      <td class="num">${n(r.volume_ratio, 1)} ×</td><td class="hide-s">${r.quarter ? esc(t.qc[r.quarter] || r.quarter) : "–"}</td></tr>`).join("")
+      : `<tr><td colspan="5" class="muted">${esc(t.none)}</td></tr>`;
+    $("wk-count").textContent = t.wk_count(Math.min(list.length, 400), all.length);
+  }
+  function renderArchive() {
+    const t = T[lang], el = $("arch-list");
+    if (!archiveIndex) { el.innerHTML = `<p class="muted">${esc(t.arch_empty)}</p>`; return; }
+    const es = (archiveIndex.entries || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    el.innerHTML = es.length ? es.map((e) => `<div class="card"><div class="t">${esc(date(e.date))} · ${esc(e.month || "")}</div><p>${esc(t.arch_line(e))}</p>
+      <button class="linkbtn" data-arch="${esc(e.file)}" data-date="${esc(e.date)}">${esc(t.tab_week)} →</button></div>`).join("")
+      : `<p class="muted">${esc(t.arch_empty)}</p>`;
+    el.querySelectorAll("[data-arch]").forEach((b) => b.addEventListener("click", () => openArchive(b.dataset.arch, b.dataset.date)));
+  }
+  function loadArchive() {
+    fetch("data/archive/index.json", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => { archiveIndex = j; renderArchive(); })
+      .catch(() => { /* no archive yet */ });
+  }
+  function showView(v) {
+    document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("is-active", x.dataset.view === v));
+    ["week", "today", "scan", "archive", "rules"].forEach((k) => { $("view-" + k).hidden = k !== v; });
+  }
+  function openArchive(file, d) {
+    if (!/^archive\/[0-9-]+\.json$/.test(file)) return;
+    fetch("data/" + file, { cache: "no-store" }).then((r) => r.json()).then((j) => {
+      weekData = j.week_scan || null; archiveDate = d; renderWeek(); showView("week"); window.scrollTo(0, 0);
+    }).catch(() => {});
   }
 
   function renderSymbols() {
@@ -246,10 +347,9 @@
   document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => {
     lang = b.dataset.lang; try { localStorage.setItem("gl_lang", lang); } catch (e) { /* ignore */ } render();
   }));
-  document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("is-active", x === b));
-    ["today", "scan", "rules"].forEach((v) => { $("view-" + v).hidden = v !== b.dataset.view; });
-  }));
+  document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => showView(b.dataset.view)));
+  ["wk-search", "wk-color", "wk-asset", "wk-group"].forEach((id) => $(id).addEventListener("input", renderWeekRows));
+  $("wk-back").addEventListener("click", () => { weekData = null; archiveDate = null; renderWeek(); });
   ["f-search", "f-asset", "f-status", "f-dist", "f-gl"].forEach((id) => $(id).addEventListener("input", renderTable));
   ["sym-group", "sym-dist"].forEach((id) => $(id).addEventListener("input", renderSymbols));
   document.querySelectorAll("th[data-sort]").forEach((th) => th.addEventListener("click", () => {
@@ -259,6 +359,6 @@
   applyStatic();
   fetch("data/latest.json", { cache: "no-store" })
     .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then((d) => { data = d; render(); })
+    .then((d) => { data = d; render(); loadArchive(); })
     .catch(() => { $("stamp").textContent = T[lang].load_error; });
 })();

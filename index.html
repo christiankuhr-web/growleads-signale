@@ -14,8 +14,10 @@
   <div class="wrap top-row">
     <a class="brand" href="https://www.growleads.biz" rel="noopener">GROWleads</a>
     <nav class="tabs" role="tablist">
-      <button role="tab" data-view="today" class="tab is-active" data-i18n="tab_today">Heute</button>
+      <button role="tab" data-view="week" class="tab is-active" data-i18n="tab_week">Wochenscan</button>
+      <button role="tab" data-view="today" class="tab" data-i18n="tab_today">Heute</button>
       <button role="tab" data-view="scan" class="tab" data-i18n="tab_scan">Monats-Scan</button>
+      <button role="tab" data-view="archive" class="tab" data-i18n="tab_archive">Archiv</button>
       <button role="tab" data-view="rules" class="tab" data-i18n="tab_rules">Regeln</button>
     </nav>
     <div class="lang" role="group" aria-label="Sprache / Language">
@@ -33,7 +35,41 @@
 </div><div class="chevron" aria-hidden="true"></div></section>
 
 <main class="wrap">
-  <div id="view-today" class="view">
+  <div id="view-week" class="view">
+    <p class="banner" id="wk-archive-banner" hidden><span id="wk-archive-text"></span> <button class="linkbtn" id="wk-back" data-i18n="wk_back">Zum aktuellen Stand</button></p>
+    <div class="kpis" id="wk-kpis"></div>
+    <section class="block">
+      <h2 id="wk-title"></h2>
+      <p class="muted" id="wk-note"></p>
+      <div class="table-wrap"><table class="grid"><thead><tr>
+        <th data-i18n="col_value">Wert</th><th class="num" data-i18n="col_close">Kurs</th><th class="num" data-i18n="wk_rule">Regel-Strike</th>
+        <th class="num" data-i18n="col_gerold">Gerold (Tief Monatskerze)</th><th data-i18n="wk_put">Put-Vorschlag</th>
+      </tr></thead><tbody id="wk-green"></tbody></table></div>
+      <p class="muted small" id="wk-trend"></p>
+    </section>
+    <section class="block">
+      <h2 data-i18n="wk_overview">Monatskerzen-Übersicht</h2>
+      <div class="filters">
+        <input type="search" id="wk-search" data-i18n-ph="search" placeholder="Ticker suchen">
+        <select id="wk-color"><option value="all" data-i18n="wk_all_colors">Grün & Rot</option><option value="green" data-i18n="wk_green">Leuchtend grün</option><option value="red" data-i18n="wk_red">Leuchtend rot</option></select>
+        <select id="wk-asset"><option value="all" data-i18n="all_assets">Aktien & ETFs</option><option value="stock" data-i18n="stocks">Aktien</option><option value="etf" data-i18n="etfs">ETFs</option></select>
+        <select id="wk-group"></select>
+      </div>
+      <div class="table-wrap"><table class="grid"><thead><tr>
+        <th data-i18n="col_value">Wert</th><th data-i18n="wk_candle">Monatskerze</th><th class="num" data-i18n="col_month_change">Kurs im Monat</th>
+        <th class="num" data-i18n="col_volume">Volumen</th><th class="hide-s" data-i18n="col_quarter">Quartal</th>
+      </tr></thead><tbody id="wk-rows"></tbody></table></div>
+      <p class="muted small" id="wk-count"></p>
+    </section>
+  </div>
+
+  <div id="view-archive" class="view" hidden>
+    <section class="block"><h2 data-i18n="arch_title">Archiv der Wochenscans</h2>
+      <p class="muted" data-i18n="arch_note">Frühere Wochenscans zum Nachlesen – Stand jeweils nach US-Börsenschluss.</p>
+      <div class="cards" id="arch-list"></div></section>
+  </div>
+
+  <div id="view-today" class="view" hidden>
     <div class="kpis" id="kpis"></div>
 
     <section class="block">
