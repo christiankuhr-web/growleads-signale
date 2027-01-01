@@ -16,6 +16,21 @@
       wk_count: (x, y) => `${x} von ${y} Werten`, wk_back: "Zum aktuellen Stand", wk_archive: (d) => `Archiv: Wochenscan vom ${d}.`,
       arch_title: "Archiv der Wochenscans", arch_note: "Frühere Wochenscans zum Nachlesen – Stand jeweils nach US-Börsenschluss.",
       arch_line: (e) => `${e.green_etf} ETFs grün · ${e.green_stock} Aktien grün · ${e.puts} Put-Vorschläge`, arch_empty: "Noch keine archivierten Wochenscans.",
+      ev_col: "Auswertung", ev_rule: "Regel", ev_gerold: "Gerold", ev_expired: "verfallen", ev_assigned: "ausgeübt", ev_na: "k. A.",
+      ev_running: (d) => `läuft noch bis ca. ${d}`, ev_nodata: "keine Kurse",
+      ev_card: (e) => `Auswertung (Verfall ${date(e.expiry_date)}): Regel ${pct(e.expired_rule_pct)} verfallen · Gerold ${pct(e.expired_gerold_pct)} verfallen`,
+      hit_title: "Trefferquote: Put nach 30 Tagen verfallen",
+      hit_k: (who, a, n0) => `${a} · ${who} (${n0} Puts)`,
+      hit_note: (k) => `Aus ${k} ausgewerteten Wochenscans. Für jeden leuchtend grünen Wert: Put mit Verfall 30 Tage nach dem Scan (letzter Handelstag davor). Verfallen = Schlusskurs am Verfalltag über dem Strike, sonst ausgeübt.`,
+      hit_none: "Noch kein Wochenscan ist 30 Tage alt – die erste Auswertung folgt automatisch.",
+      bt_title: (f, t2) => `Rückblick 24 Monate (${f} bis ${t2}): Put nach leuchtend grüner Monatskerze`,
+      bt_note: (d) => `Für jede leuchtend grüne Monatskerze (ETFs immer, Aktien nur über dem SuperTrend 10,3 Monat) ein Put direkt nach Monatsschluss, Verfall ${d} Tage später. Regel-Strike = unter der nächsten starken Haltemarke (nur mit Daten bis zu diesem Monatsende berechnet), Gerold = Tief der grünen Monatskerze. Ausgeübt, wenn der Schlusskurs am Verfalltag unter dem Strike liegt.`,
+      bt_est: "Prämie geschätzt (Black-Scholes, historische Schwankung) – keine echten Optionspreise; nur Bildungszwecke.",
+      bt_k: (who, a, s) => `${a} · ${who} verfallen (${s.evaluated} Puts)`,
+      bt_avg: (s, v) => `Ø geschätzte Prämie: Regel ${pct(s.rule.avg_premium_pct, 2)} / Gerold ${pct(s.gerold.avg_premium_pct, 2)} des Strikes · Ø Ergebnis bei Ausübung (inkl. Prämie, Kurs am Verfalltag): Regel ${pct(s.rule.avg_result_assigned_pct, 2)} / Gerold ${pct(s.gerold.avg_result_assigned_pct, 2)} · ${s.count} Signale aus ${v} Werten`,
+      bt_month_h: "Nach Monat der grünen Kerze", bt_col_month: "Monat", bt_col_n: "Signale", bt_col_rule: "Regel verfallen", bt_col_gerold: "Gerold verfallen",
+      bt_rows_h: (m) => `Einzelne Signale der letzten ${m} Monate`, bt_col_entry: "Kurs Einstieg", bt_col_expiry: "Kurs am Verfall",
+      bt_col_res: "Ergebnis je Kontrakt (geschätzt)", bt_rows_count: (x, y) => `${x} von ${y} Signalen`, bt_open: "läuft noch",
       grp: { watchlist: "Watchlist", growleads: "GROWleads", sp500: "S&P 500", russell2000: "Russell 2000", selected: "Auswahl", etf: "ETF", sector_etf: "Sektor-ETF", midcap400: "MidCap 400", option_etf: "Options-ETF" },
       eyebrow: "Monthly Freedom Income · Signale", title: "Strikepreise & Put-Ideen",
       stamp: (d, t) => `Stand ${d} · Schlusskurse vom ${t} (verzögert)`,
@@ -78,6 +93,21 @@
       wk_count: (x, y) => `${x} of ${y} values`, wk_back: "Back to the latest scan", wk_archive: (d) => `Archive: weekly scan of ${d}.`,
       arch_title: "Archive of weekly scans", arch_note: "Earlier weekly scans – each as of the US market close.",
       arch_line: (e) => `${e.green_etf} ETFs green · ${e.green_stock} stocks green · ${e.puts} put proposals`, arch_empty: "No archived weekly scans yet.",
+      ev_col: "Outcome", ev_rule: "Rule", ev_gerold: "Gerold", ev_expired: "expired", ev_assigned: "assigned", ev_na: "n/a",
+      ev_running: (d) => `running until approx. ${d}`, ev_nodata: "no prices",
+      ev_card: (e) => `Outcome (expiry ${date(e.expiry_date)}): rule ${pct(e.expired_rule_pct)} expired · Gerold ${pct(e.expired_gerold_pct)} expired`,
+      hit_title: "Hit rate: put expired after 30 days",
+      hit_k: (who, a, n0) => `${a} · ${who} (${n0} puts)`,
+      hit_note: (k) => `From ${k} evaluated weekly scans. For every bright green value: a put expiring 30 days after the scan (last trading day on or before). Expired = close on the expiry day above the strike, otherwise assigned.`,
+      hit_none: "No weekly scan is 30 days old yet – the first evaluation follows automatically.",
+      bt_title: (f, t2) => `24-month look-back (${f} to ${t2}): put after a bright green monthly candle`,
+      bt_note: (d) => `For every bright green monthly candle (ETFs always, stocks only above the monthly SuperTrend 10,3) a put right after the month close, expiring ${d} days later. Rule strike = below the nearest strong support (computed only with data up to that month end), Gerold = low of the green monthly candle. Assigned if the close on the expiry day is below the strike.`,
+      bt_est: "Premium estimated (Black-Scholes, historical volatility) – no real option prices; for educational purposes only.",
+      bt_k: (who, a, s) => `${a} · ${who} expired (${s.evaluated} puts)`,
+      bt_avg: (s, v) => `Avg. estimated premium: rule ${pct(s.rule.avg_premium_pct, 2)} / Gerold ${pct(s.gerold.avg_premium_pct, 2)} of the strike · avg. result when assigned (incl. premium, close on the expiry day): rule ${pct(s.rule.avg_result_assigned_pct, 2)} / Gerold ${pct(s.gerold.avg_result_assigned_pct, 2)} · ${s.count} signals from ${v} values`,
+      bt_month_h: "By month of the green candle", bt_col_month: "Month", bt_col_n: "Signals", bt_col_rule: "Rule expired", bt_col_gerold: "Gerold expired",
+      bt_rows_h: (m) => `Single signals of the last ${m} months`, bt_col_entry: "Entry close", bt_col_expiry: "Close at expiry",
+      bt_col_res: "Result per contract (estimated)", bt_rows_count: (x, y) => `${x} of ${y} signals`, bt_open: "running",
       grp: { watchlist: "Watchlist", growleads: "GROWleads", sp500: "S&P 500", russell2000: "Russell 2000", selected: "Selection", etf: "ETF", sector_etf: "Sector ETF", midcap400: "MidCap 400", option_etf: "Options ETF" },
       eyebrow: "Monthly Freedom Income · Signals", title: "Strike prices & put ideas",
       stamp: (d, t) => `As of ${d} · closing prices of ${t} (delayed)`,
@@ -145,6 +175,8 @@
     const d = new Date(iso.length === 10 ? iso + "T12:00:00" : iso);
     return d.toLocaleDateString(lang === "de" ? "de-DE" : "en-GB", { day: "2-digit", month: "2-digit", year: "numeric" });
   }
+  function pct(x, d = 1) { return x === null || x === undefined ? "–" : n(x, d) + " %"; }
+  function addDays(iso, k) { const d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); }
   const distClass = (x) => (x == null ? "d-far" : x <= 5 ? "d-near" : x <= 15 ? "d-mid" : "d-far");
 
   function applyStatic() {
@@ -214,14 +246,16 @@
   }
 
   /* ---------- Wochenscan (week_scan) und Archiv ---------- */
-  let weekData = null, archiveIndex = null, archiveDate = null;
+  let weekData = null, archiveIndex = null, archiveDate = null, archiveEval = null, archiveDay = null;
   function wk() { return weekData || (data && data.week_scan) || null; }
   function dist(x) { return x == null ? "" : ` (${n(x, 1)} %)`; }
   function renderWeek() {
     const t = T[lang], w = wk();
     $("wk-archive-banner").hidden = !archiveDate;
     if (archiveDate) $("wk-archive-text").textContent = t.wk_archive(date(archiveDate));
-    if (!w) { $("wk-title").textContent = t.tab_week; $("wk-green").innerHTML = `<tr><td colspan="5" class="muted">${esc(t.none)}</td></tr>`; return; }
+    const cols = archiveDate ? 6 : 5;
+    $("wk-eval-h").hidden = !archiveDate;
+    if (!w) { $("wk-title").textContent = t.tab_week; $("wk-green").innerHTML = `<tr><td colspan="${cols}" class="muted">${esc(t.none)}</td></tr>`; return; }
     const green = w.green || [], red = w.red || [];
     const puts = green.filter((r) => r.put).length;
     const kp = [[green.filter((r) => r.asset === "etf").length, t.wk_k_etf_g], [green.filter((r) => r.asset === "stock").length, t.wk_k_stock_g],
@@ -237,8 +271,8 @@
       else if (r.put_reason) put = `<span class="put-no">${esc(t.wk_no_put + r.put_reason)}</span>`;
       return `<tr><td><b>${esc(r.ticker)}</b>${r.growleads ? ' <span class="star">★</span>' : ""}<span class="sub">${esc((t.grp[r.group] || r.group || "") + " · " + t[r.asset])} · +${n(r.change_pct, 1)} % · ${n(r.volume_ratio, 1)} ×</span></td>
         <td class="num">${n(r.close)}${cur}</td><td class="num"><span class="strike">${n(r.strike_max)}</span>${esc(dist(r.strike_dist))}${near}</td>
-        <td class="num">${n(r.candle_low)}${esc(dist(r.low_dist))}</td><td>${put}</td></tr>`;
-    }).join("") : `<tr><td colspan="5" class="muted">${esc(t.none)}</td></tr>`;
+        <td class="num">${n(r.candle_low)}${esc(dist(r.low_dist))}</td><td>${put}</td>${archiveDate ? `<td>${evalCell(r.ticker)}</td>` : ""}</tr>`;
+    }).join("") : `<tr><td colspan="${cols}" class="muted">${esc(t.none)}</td></tr>`;
     const bt = (w.below_trend || []).map((x) => `${x.ticker} (${n(x.st_line)})`).join(", ");
     $("wk-trend").textContent = bt ? t.wk_trend(bt) : "";
     const sel = $("wk-group"), cur = sel.value || "all";
@@ -262,11 +296,41 @@
       : `<tr><td colspan="5" class="muted">${esc(t.none)}</td></tr>`;
     $("wk-count").textContent = t.wk_count(Math.min(list.length, 400), all.length);
   }
+  function outcomeTag(o) {
+    const t = T[lang];
+    if (o === "expired") return `<span class="tag ok">${esc(t.ev_expired)}</span>`;
+    if (o === "assigned") return `<span class="tag bad">${esc(t.ev_assigned)}</span>`;
+    if (o === "open") return `<span class="tag wait">${esc(t.bt_open)}</span>`;
+    return `<span class="muted small">${esc(t.ev_na)}</span>`;
+  }
+  function evalCell(ticker) {
+    const t = T[lang];
+    if (!archiveEval) return `<span class="tag wait">${esc(t.ev_running(date(addDays(archiveDay || archiveDate, 30))))}</span>`;
+    const row = (archiveEval.rows || []).find((x) => x.ticker === ticker);
+    if (!row || row.no_data) return `<span class="muted small">${esc(t.ev_nodata)}</span>`;
+    return `<span class="ev">${esc(t.ev_rule)}: ${outcomeTag(row.rule)}</span><span class="ev">${esc(t.ev_gerold)}: ${outcomeTag(row.gerold)}</span>`
+      + `<span class="sub">${esc(date(archiveEval.expiry_date))}: ${n(row.expiry_close)}</span>`;
+  }
+  function renderHits(es) {
+    const t = T[lang], done = es.filter((e) => e.evaluated && e.eval);
+    $("arch-hit-note").textContent = done.length ? t.hit_note(done.length) : t.hit_none;
+    if (!done.length) { $("arch-hit").innerHTML = ""; return; }
+    const sum = (a, k) => done.reduce((acc, e) => acc + (((e.eval || {})[a] || {})[k] || 0), 0);
+    const tiles = [];
+    [["etf", t.etfs], ["stock", t.stocks]].forEach(([a, al]) => [["rule", t.ev_rule], ["gerold", t.ev_gerold]].forEach(([k, kl]) => {
+      const n0 = sum(a, k + "_n"), x = sum(a, k + "_expired");
+      tiles.push(`<div class="kpi"><b>${esc(n0 ? pct((x / n0) * 100, 0) : "–")}</b><span>${esc(t.hit_k(kl, al, n0))}</span></div>`);
+    }));
+    $("arch-hit").innerHTML = tiles.join("");
+  }
   function renderArchive() {
     const t = T[lang], el = $("arch-list");
-    if (!archiveIndex) { el.innerHTML = `<p class="muted">${esc(t.arch_empty)}</p>`; return; }
+    renderBacktest();
+    if (!archiveIndex) { el.innerHTML = `<p class="muted">${esc(t.arch_empty)}</p>`; renderHits([]); return; }
     const es = (archiveIndex.entries || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    renderHits(es);
     el.innerHTML = es.length ? es.map((e) => `<div class="card"><div class="t">${esc(date(e.date))} · ${esc(e.month || "")}</div><p>${esc(t.arch_line(e))}</p>
+      <p class="${e.evaluated ? "ev-done" : ""}">${esc(e.evaluated ? t.ev_card(e) : t.ev_running(date(addDays(e.date, 30))))}</p>
       <button class="linkbtn" data-arch="${esc(e.file)}" data-date="${esc(e.date)}">${esc(t.tab_week)} →</button></div>`).join("")
       : `<p class="muted">${esc(t.arch_empty)}</p>`;
     el.querySelectorAll("[data-arch]").forEach((b) => b.addEventListener("click", () => openArchive(b.dataset.arch, b.dataset.date)));
@@ -284,8 +348,46 @@
   function openArchive(file, d) {
     if (!/^archive\/[0-9-]+\.json$/.test(file)) return;
     fetch("data/" + file, { cache: "no-store" }).then((r) => r.json()).then((j) => {
-      weekData = j.week_scan || null; archiveDate = d; renderWeek(); showView("week"); window.scrollTo(0, 0);
+      weekData = j.week_scan || null; archiveDate = d; archiveEval = j.evaluation || null; archiveDay = j.trading_day || d;
+      renderWeek(); showView("week"); window.scrollTo(0, 0);
     }).catch(() => {});
+  }
+
+  /* ---------- Rückblick 24 Monate (data.backtest, vom Scanner berechnet) ---------- */
+  function renderBacktest() {
+    const t = T[lang], bt = data && data.backtest;
+    $("bt-block").hidden = !bt;
+    if (!bt) return;
+    const s = bt.summary || {}, p = bt.params || {};
+    $("bt-title").textContent = t.bt_title(bt.from || "", bt.to || "");
+    $("bt-note").textContent = t.bt_note(p.dte_days || 30);
+    $("bt-est").textContent = t.bt_est;
+    const tiles = [];
+    [["etf", t.etfs], ["stock", t.stocks]].forEach(([a, al]) => [["rule", t.ev_rule], ["gerold", t.ev_gerold]].forEach(([k, kl]) => {
+      const st = ((s[a] || {})[k]) || { evaluated: 0 };
+      tiles.push(`<div class="kpi"><b>${esc(pct(st.expired_pct, 0))}</b><span>${esc(t.bt_k(kl, al, st))}</span></div>`);
+    }));
+    $("bt-kpis").innerHTML = tiles.join("");
+    $("bt-avg").textContent = s.all ? t.bt_avg(s.all, bt.values || 0) : "";
+    $("bt-months").innerHTML = (s.by_month || []).slice().reverse().map((m) => `<tr><td>${esc(m.month)}</td><td class="num">${esc(m.count)}</td>
+      <td class="num">${esc(pct(m.rule_expired_pct, 0))} <span class="muted small">(${esc(m.rule_evaluated)})</span></td>
+      <td class="num">${esc(pct(m.gerold_expired_pct, 0))} <span class="muted small">(${esc(m.gerold_evaluated)})</span></td></tr>`).join("");
+    $("bt-rows-h").textContent = t.bt_rows_h((bt.rows_months || []).length || 6);
+    renderBacktestRows();
+  }
+  function renderBacktestRows() {
+    const t = T[lang], bt = data && data.backtest;
+    if (!bt) return;
+    const asset = $("bt-asset").value, rows = (bt.rows || []).filter((r) => asset === "all" || r.asset === asset);
+    const res = (v) => (v === null || v === undefined ? "–" : `<span class="${v < 0 ? "warn" : "d-near"}">${v > 0 ? "+" : ""}${n(v, 0)}</span>`);
+    $("bt-rows").innerHTML = rows.length ? rows.map((r) => `<tr>
+      <td><b>${esc(r.ticker)}</b><span class="sub">${esc((t.grp[r.group] || r.group || "") + " · " + t[r.asset])}</span></td><td>${esc(r.month)}</td>
+      <td class="num">${n(r.strike_rule)}<span class="sub">${outcomeTag(r.outcome_rule)}</span></td>
+      <td class="num">${n(r.strike_gerold)}<span class="sub">${outcomeTag(r.outcome_gerold)}</span></td>
+      <td class="num hide-s">${n(r.entry_close)}</td><td class="num">${n(r.expiry_close)}<span class="sub">${esc(r.expiry_date ? date(r.expiry_date) : "")}</span></td>
+      <td class="num">${res(r.result_rule)} / ${res(r.result_gerold)}</td></tr>`).join("")
+      : `<tr><td colspan="7" class="muted">${esc(t.none)}</td></tr>`;
+    $("bt-count").textContent = t.bt_rows_count(rows.length, asset === "all" ? bt.rows_total || rows.length : rows.length);
   }
 
   function renderSymbols() {
@@ -349,7 +451,8 @@
   }));
   document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => showView(b.dataset.view)));
   ["wk-search", "wk-color", "wk-asset", "wk-group"].forEach((id) => $(id).addEventListener("input", renderWeekRows));
-  $("wk-back").addEventListener("click", () => { weekData = null; archiveDate = null; renderWeek(); });
+  $("wk-back").addEventListener("click", () => { weekData = null; archiveDate = null; archiveEval = null; archiveDay = null; renderWeek(); });
+  $("bt-asset").addEventListener("input", renderBacktestRows);
   ["f-search", "f-asset", "f-status", "f-dist", "f-gl"].forEach((id) => $(id).addEventListener("input", renderTable));
   ["sym-group", "sym-dist"].forEach((id) => $(id).addEventListener("input", renderSymbols));
   document.querySelectorAll("th[data-sort]").forEach((th) => th.addEventListener("click", () => {
