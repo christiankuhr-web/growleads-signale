@@ -112,3 +112,7 @@ table.grid { width: 100%; border-collapse: collapse; font-size: 14px; }
 .ev-done { color: var(--ink) !important; font-weight: 600; }
 .kpis-in { margin-top: 6px; }
 .est { color: var(--warn); }
+
+.video-block { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+.video-block .video-text { flex: 1 1 240px; }
+.video-block video.short { width: 100%; max-width: 280px; height: auto; aspect-ratio: 9 / 16; border-radius: 16px; background: #000; }
